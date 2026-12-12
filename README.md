@@ -2,7 +2,7 @@
 
 [**Cast a line**](https://huikau.com/) · [Explore Ula’s reef](https://huikau.com/#reef) · [Check Honolulu conditions](https://huikau.com/#conditions)
 
-[![Captain Ula fishing off Honolulu as sailing canoes cross the water at sunset](docs/honolulu.webp)](https://huikau.com/?date=2027-06-11&t=18:48)
+[![Captain Ula fishing below sunlit clouds and palm-lined green ridges in Honolulu](docs/honolulu.webp)](https://huikau.com/?date=2027-05-04&t=12:00)
 
 The sun follows Honolulu time. A shadow circles your bait. When the float goes under, reel in to discover what’s on the line.
 
@@ -16,13 +16,15 @@ The field guide keeps your discoveries in this browser. Scroll below the waterli
 
 ## Pick a day in Hawaiʻi
 
+[![Sailing canoes cross the bay under peach-colored clouds on King Kamehameha Day](docs/sunset.webp)](https://huikau.com/?date=2027-06-11&t=18:38)
+
 These links open the live site at a specific Honolulu date and time. Open [Huikau](https://huikau.com/) without a date to return to today.
 
 | Visit | Watch for |
 | --- | --- |
 | [Lei Day · May 1](https://huikau.com/?date=2027-05-01&t=15:10) | Blossoms drifting across the bay |
 | [Memorial Day · May 31, 2027](https://huikau.com/?date=2027-05-31&t=19:20) | Candlelit lanterns on the water |
-| [King Kamehameha Day · June 11](https://huikau.com/?date=2027-06-11&t=18:48) | Sailing canoes at sunset |
+| [King Kamehameha Day · June 11](https://huikau.com/?date=2027-06-11&t=18:38) | Sailing canoes at sunset |
 | [Christmas · December 25](https://huikau.com/?date=2027-12-25&t=20:45) | Lights on the canopy and along the shore |
 | [New Year’s Eve · December 31](https://huikau.com/?date=2027-12-31&t=23:59) | Fireworks over the ridge |
 
