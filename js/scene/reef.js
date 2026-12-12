@@ -1,3 +1,4 @@
+import { residents } from "./residents.js";
 // The reef: the fish Ula has caught, living in small schools on the sea floor under the page.
 // The top half of this file is pure logic (which species school, how many, how they steer) so it
 // runs in Node tests; initReef() at the bottom touches the DOM.
@@ -144,17 +145,20 @@ export function stepFlock(fish, bounds, dt, rng, opts = {}) {
 // ---------------------------------------------------------------------------------------------
 const SLIPPER_ID = "slipper";
 
-export function initReef({ bus, ids } = {}) {
+export function initReef({ bus, ids, openSpecies } = {}) {
   const zone = document.getElementById("reef-zone");
   const layer = document.getElementById("reef-fish");
   if (!zone || !layer) return null;
+  const swim = residents(zone, layer);
   const note = document.getElementById("reef-note");
   const summary = document.getElementById("reef-summary");
+  const roster = document.getElementById("reef-roster");
   const scale = () => (innerWidth < 700 ? .62 : innerWidth < 1100 ? .82 : 1);
   const caughtNow = () => ids || store.get("huikau-basket", store.get("huikau-tackle", []));
 
   const schools = new Map(); // id -> { entry, fish: [{...state, el}] }
   let bounds = { w: zone.clientWidth || 1000, h: zone.clientHeight || 500 };
+  let rosterIds = "";
   let caught = new Set(), running = false, raf = 0, last = 0, honuTimer = 0;
   const rng = mulberry32(0x5eef);
 
@@ -163,29 +167,73 @@ export function initReef({ bus, ids } = {}) {
     el.className = "fish" + (f.role === "floor" ? " fish--floor" : "");
     el.style.width = f.size + "px";
     el.style.height = Math.round(f.size * 2 / 3) + "px";
-    el.innerHTML = fishSVG(f.id, { size: f.size });
+    el.innerHTML = fishSVG(f.id, { size: f.size, living: true });
+    el.style.setProperty("--beat", (.47 + f.size / 290).toFixed(2) + "s");
+    el.style.setProperty("--lag", -f.phase + "s");
     layer.appendChild(el);
     return el;
   }
-  function place(f) {
-    const flip = f.vx > 0 ? -1 : 1; // the art faces left
-    const r = f.role === "floor" ? 0 : -clamp(Math.atan2(f.vy, Math.abs(f.vx) || 1) * 57.3, -22, 22);
-    f.el.style.transform = `translate3d(${(f.x - f.size / 2).toFixed(1)}px,${(f.y - f.size / 3).toFixed(1)}px,0) scaleX(${flip}) rotate(${r.toFixed(1)}deg)`;
+  function place(f, dt = 0) {
+    const floor = f.role === "floor";
+    f.age = (f.age || 0) + dt;
+    const depth = Math.sin(f.age * .58 + f.phase);
+    const heading = -f.vx / (Math.hypot(f.vx, f.vy) || 1);
+    // Show the narrow head-on profile during a turn, then the opposite flank.
+    const yaw = floor ? 1 : Math.sign(heading || 1) * Math.hypot(.18, .98 * heading);
+    const scale = floor ? 1 : 1.13 + .15 * depth;
+    const bob = floor ? 0 : f.size * .065 * Math.sin(f.age * 2.1 + f.phase);
+    const tilt = floor ? 0 : -clamp(Math.atan2(f.vy, Math.abs(f.vx)) * 57.3, -20, 20) + bob * .45;
+    f.el.style.opacity = floor ? 1 : (.88 + .12 * depth).toFixed(2);
+    f.el.style.transform = `translate3d(${(f.x - f.size / 2).toFixed(1)}px,${(f.y + bob - f.size / 3).toFixed(1)}px,0) scale(${(yaw * scale).toFixed(3)},${scale.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`;
   }
   function addSchool(entry, fromEdge) {
     if (schools.has(entry.id)) return;
     const r = mulberry32(hash(entry.id));
-    const fish = spawn(entry, bounds, r);
-    if (fromEdge) { const dir = r() < .5 ? 1 : -1; fish.forEach((f, i) => { f.x = dir > 0 ? -f.size - i * 40 : bounds.w + f.size + i * 40; f.vx = dir * f.speed; }); }
+    // Stagger the rows at arrival so even a paused school has breathing room.
+    const count = Math.min(entry.count, Math.max(2, Math.floor(bounds.w / (entry.size * 1.45))));
+    const fish = spawn({ ...entry, count }, bounds, r);
+    if (count > 1) {
+      const gap = entry.size * 1.09, width = (Math.ceil(count / 2) - .5) * gap;
+      const left = clamp(fish[0].x - width / 2, gap * .55, bounds.w - width - gap * .55);
+      const peers = [...schools.values()].filter(s => s.entry.band === entry.band).length;
+      const lane = [.33, .84, .56, .12][peers % 4];
+      const center = bounds.h * (entry.band[0] + lane * (entry.band[1] - entry.band[0]));
+      fish.forEach((f,i) => {
+        f.x = left + i * gap / 2 + Math.sin(i * 3.7) * gap * .12;
+        f.y = center + (i % 2 ? 1 : -1) * gap * (.32 + r() * .12) + Math.sin(i) * gap * .18;
+      });
+    }
+    if (fromEdge && entry.role !== "floor") { const dir = r() < .5 ? 1 : -1; fish.forEach((f, i) => { f.x = dir > 0 ? -f.size - i * f.size * .53 : bounds.w + f.size + i * f.size * .53; f.vx = dir * f.speed; }); }
     for (const f of fish) { f.el = sprite(f); if (fromEdge) f.el.classList.add("fish--new"); place(f); }
     schools.set(entry.id, { entry, fish });
   }
   function describe() {
     const names = [...schools.keys()].map((id) => speciesById[id].english.toLowerCase());
     if (summary) summary.textContent = names.length
-      ? `On the reef below: ${names.join(", ")}.` : "The reef below is quiet. Catch something and it will come to live here.";
+      ? `On the reef below: ${names.join(", ")}.` : "Your field guide is quiet. Catch a fish to join the residents below.";
     if (note) note.hidden = names.length > 0;
     zone.dataset.catches = String(names.length);
+    if (!running) swim(0);
+    const ids = [...schools.keys()];
+    const rosterKey = ids.join(",");
+    if (!roster || !openSpecies || rosterKey === rosterIds) return;
+    rosterIds = rosterKey;
+    roster.replaceChildren(...ids.map((id) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "reef-species";
+      button.textContent = speciesById[id].name;
+      button.insertAdjacentHTML("afterbegin", fishSVG(id, { size: 36, living: true }));
+      const highlight = () => {
+        const active = button.matches(":hover, :focus-visible");
+        for (const f of schools.get(id).fish) f.el.classList.toggle("tracked", active);
+      };
+      for (const event of ["pointerenter", "pointerleave", "focus", "blur"]) button.addEventListener(event, highlight);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.addEventListener("click", () => openSpecies(id, button));
+      return button;
+    }));
+    roster.hidden = ids.length === 0;
   }
   function rebuild() {
     layer.textContent = ""; schools.clear();
@@ -197,15 +245,16 @@ export function initReef({ bus, ids } = {}) {
   function frame(t) {
     if (!running) return;
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    swim(dt);
     for (const s of schools.values()) {
-      if (s.entry.role === "floor") { for (const f of s.fish) place(f); continue; }
+      if (s.entry.role === "floor") { continue; }
       stepFlock(s.fish, bounds, dt, rng);
-      for (const f of s.fish) place(f);
+      for (const f of s.fish) place(f, dt);
     }
     raf = requestAnimationFrame(frame);
   }
-  const start = () => { if (running || motion.reduced) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); scheduleHonu(); };
-  const stop = () => { running = false; cancelAnimationFrame(raf); clearTimeout(honuTimer); };
+  const start = () => { if (running || motion.reduced) return; running = true; layer.classList.add("swimming"); last = performance.now(); raf = requestAnimationFrame(frame); scheduleHonu(); };
+  const stop = () => { running = false; layer.classList.remove("swimming"); cancelAnimationFrame(raf); clearTimeout(honuTimer); };
 
   // The honu only ever visits: it glides across now and then, and is never in the basket.
   function scheduleHonu() {
@@ -232,6 +281,7 @@ export function initReef({ bus, ids } = {}) {
     const w = zone.clientWidth, h = zone.clientHeight;
     if (!w || !h || (Math.abs(w - bounds.w) < 2 && Math.abs(h - bounds.h) < 2)) return;
     bounds = { w, h };
+    swim(0);
     rebuild();
   });
   bounds = { w: zone.clientWidth || bounds.w, h: zone.clientHeight || bounds.h };
@@ -248,6 +298,7 @@ export function initReef({ bus, ids } = {}) {
     if (e) { addSchool(e, !motion.reduced); describe(); }
   });
 
+  bus?.on("basket-reset", rebuild);
   motion.onVisible(zone, start, stop);
   return { rebuild, schools, plan: () => schoolPlan([...caught], speciesById, { scale: scale() }), get bounds() { return bounds; } };
 }

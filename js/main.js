@@ -9,10 +9,12 @@ import { createPerf } from "./core/perf.js";
 import { weather, weatherPresets, loadWeather, applyParsed, loadForecast, forecast } from "./data/weather.js";
 import { loadTides, loadTidesHourly, tides, tidesHourly } from "./data/tides.js";
 import { loadSurf, surf } from "./data/surf.js";
+import { initLagoon } from "./scene/lagoon.js";
+import { initPanorama } from "./scene/panorama.js";
+import { initCinematic } from "./sky/cinematic.js";
 import { initSky } from "./sky/sky.js";
 import { initLand } from "./scene/land.js";
 import { initUla } from "./scene/ula.js";
-import { initCrew } from "./scene/crew.js";
 import { initMoon } from "./sky/bodies.js";
 import { initSeasons } from "./ui/seasons.js";
 import { initEggs, initGreenFlash, initWhales, initShootingStars, initIwa } from "./ui/eggs.js";
@@ -22,6 +24,7 @@ import { initSummary } from "./ui/summary.js";
 import { initInstruments } from "./ui/instruments.js";
 import { initSurface } from "./scene/surface.js";
 import { initDive } from "./scene/dive.js";
+import { initGarden } from "./scene/garden.js";
 import { initReef } from "./scene/reef.js";
 
 const mod = {};
@@ -31,7 +34,6 @@ if (p.get("og") === "1") document.body.classList.add("og");
 // The land and the cast listen for the first "sky" event, so they start before the sky does.
 mod.land = initLand({ bus });
 mod.ula = initUla({ bus, clock });
-mod.crew = initCrew();
 
 // The sky first (and its stars), then seasons, cards, fishing and eggs, in the same order as before.
 mod.sky = initSky({ clock, bus });
@@ -77,9 +79,39 @@ const postcard = () => (postcardReady ||= import("./ui/postcard.js")
   .catch((e) => { postcardReady = null; console.warn("postcard:", e); throw e; })); // a failed fetch (offline) can be retried on the next click
 for (const b of document.querySelectorAll("[data-postcard]")) b.addEventListener("click", () => postcard().then((pc) => pc.open(b)));
 mod.postcard = { load: postcard };
-mod.surface = initSurface({ clock, bus, weather });
+const moments = document.querySelector(".moments");
+if (moments) {
+  initPanorama();
+  initCinematic();
+  const view = $("view-toggle");
+  const landing = view.closest(".landing");
+  function scenic(on) {
+    landing.classList.toggle("scenic", on);
+    $("rig").inert = on;
+    view.setAttribute("aria-pressed", String(on));
+    view.title = on ? "Show controls" : "Scenic view";
+  }
+  view.hidden = false;
+  view.addEventListener("click", () => scenic(!landing.classList.contains("scenic")));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && landing.classList.contains("scenic")) {
+      scenic(false);
+      view.focus();
+    }
+  });
+  moments.hidden = false;
+  moments.addEventListener("click", event => {
+    const name = event.target.dataset.moment;
+    if (!name) return;
+    const { rise, set } = astro.sunTimes(clock.hst());
+    const minute = { dawn: rise + 8, sunset: set - 13, stars: 22 * 60 };
+    clock.setHstMinutes(Math.round(minute[name]));
+  });
+}
+mod.surface = initLagoon() || initSurface({ clock, bus, weather });
 mod.dive = initDive({ bus });
-mod.reef = initReef({ bus });
+if (document.getElementById("reef-zone")) initGarden();
+mod.reef = initReef({ bus, openSpecies: mod.fishing?.basket.open });
 mod.summary = initSummary({ clock, bus, weather, surf, tides });
 mod.sky.updateSky(); // the sky event fired before the surface and dive were listening
 

@@ -1,0 +1,160 @@
+/* The dock and the interactive postcard. The 404 uses the original scene layout. */
+:root {
+  --dock-paper: #faf1df;
+  --dock-coral: #a53725;
+  --dock-edge: #d8cbb4;
+  --dock-width: 1320px;
+  --dock-gutter: clamp(16px, 4vw, 56px);
+}
+.masthead-inner {
+  width: min(var(--dock-width), 100% - 2 * var(--dock-gutter));
+  margin-inline: auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.masthead a { color: inherit; text-decoration: none; }
+.dock-nav { display: flex; align-items: center; gap: clamp(4px, 2.5vw, 30px); }
+.dock-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: .94rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dock-nav a:hover, .log-link:hover { color: var(--dock-coral); text-decoration: underline; text-underline-offset: 5px; }
+
+.port-label { margin: 0; font-size: .76rem; font-weight: 700; letter-spacing: .14em; }
+.port-label span { margin-right: .45em; color: var(--dock-coral); }
+.landing h1 {
+  margin: 20px 0 23px;
+  font: 400 clamp(4.4rem, 8.3vw, 8rem)/.88 var(--font-display);
+  letter-spacing: -.037em;
+}
+.landing h1 em { display: block; color: var(--dock-coral); font-style: normal; }
+.landing-deck { max-width: 34ch; margin: 0; color: #345153; font-size: clamp(1rem, 1.65vw, 1.3rem); line-height: 1.43; }
+
+.landing .scene { isolation: isolate; padding: 0; }
+.landing .logo-wrap { translate: none; }
+.landing .skybar { border: 1px solid #ffffff32; }
+.landing .skybar::before { display: none; }
+.landing .skybar .clock, .landing .timemachine { --tm: #fff9ec; color: #fff9ec; }
+.landing .skybar .clock { font-size: .82rem; }
+.landing .rig {
+  scale: var(--rig-k);
+  transform: none;
+  transform-origin: left bottom;
+}
+.landing .rig :is(.hint, .ula-tag) { scale: calc(1 / var(--rig-k)); }
+.landing .ula-tag { border-radius: 50px; padding: 4px 12px; background: var(--ink); transform-origin: left top; }
+.landing .hint { top: 138px; }
+.rig.relaxed[data-state="bite"] .ring-shrink { animation: none; transform: scale(1.25); }
+.rig.relaxed[data-zone="open"] .ring-shrink { transform: scale(1); }
+
+.fishing-console { grid-area: console; align-self: start; padding-top: 18px; border-top: 1px solid var(--dock-edge); }
+.fishing-action { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+.launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 184px;
+  min-height: 52px;
+  padding: 8px 15px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 3px 4px 0 var(--ink);
+  background: #ffb263;
+  color: var(--ink);
+  font: 700 1rem/1.2 var(--font-text);
+  cursor: pointer;
+}
+.launch:hover, .reel-now .launch { background: #ffc846; }
+.launch:active { translate: 2px 2px; box-shadow: 1px 2px 0 var(--ink); }
+.launch[aria-disabled="true"] { background: #e9deca; cursor: default; }
+.log-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-size: .87rem; font-weight: 700; }
+.log-link span { padding: 1px 7px; border-radius: 100px; background: #e4e9d8; font-variant-numeric: tabular-nums; }
+.fishing-instruction { max-width: 38ch; min-height: 2.8em; margin: 14px 0 0; color: #345153; font-size: .94rem; line-height: 1.4; }
+.fishing-mode { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.fishing-mode input { margin: 0; width: 18px; height: 18px; accent-color: #1b6261; }
+.landing :focus-visible, .masthead :focus-visible { outline-color: var(--dock-coral); }
+.landing .scene :focus-visible { outline-color: var(--mango); }
+
+.shore {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  align-items: start;
+  padding: clamp(110px, 13vw, 194px) max(var(--dock-gutter), calc((100% - var(--dock-width)) / 2)) var(--zone-h);
+  gap: 32px clamp(24px, 5vw, 84px);
+}
+.shore-head { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; }
+.shore-head .port-label, .shore-head .port-label span { color: #f6c88e; }
+.shore-head h2 { margin: 7px 0; font-size: clamp(2.1rem, 4.8vw, 4.1rem); letter-spacing: -.045em; }
+.shore-head p:last-child { margin: 0; color: #d7ece9; }
+.dive-link, .reef-caption a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--sand); text-underline-offset: 5px; }
+#basket, #conditions, #reef { scroll-margin-block-start: 20px; }
+.shore .basket { margin-top: 0; max-width: none; }
+.side > h2 { margin: 0; font-size: var(--step-2); }
+.shore .bottle { right: max(var(--dock-gutter), calc((100% - var(--dock-width)) / 2)); }
+.away .note, .away .inst { margin-top: 24px; }
+.crew {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-top: 22px;
+  color: var(--sand);
+  background: #102b30;
+  border: 1px solid #6b9294;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.crew:hover { background: #18424a; }
+.crew-logo { height: auto; }
+.crew-line { display: block; font-size: .85rem; color: #d7ece9; }
+.crew-name { display: block; font-size: 1.1rem; }
+.crew-arrow { font-size: 1.4rem; }
+.reef-caption { position: absolute; top: calc(100% - var(--zone-h)); inset-inline: var(--dock-gutter); padding-top: 16px; text-align: center; }
+.reef-caption h2 { margin: 0; font-size: var(--step-3); }
+.reef-roster { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 620px; margin: 8px auto 0; }
+.reef-species {
+  min-height: 44px;
+  padding: 3px 12px;
+  border: 1px solid #6b9294;
+  border-radius: 999px;
+  color: var(--sand);
+  background: #102b30;
+  font: 600 .9rem var(--font-text);
+  cursor: pointer;
+}
+.reef-species:hover { background: #18424a; }
+
+.og .masthead, .og .landing-intro, .og .fishing-console { display: none; }
+.og .landing { display: block; padding: 0; }
+.og .landing .scene { min-height: 100svh; border: 0; border-radius: 0; --logo-top: 40px; --logo-w: min(720px, 80vw); }
+.og .landing .logo-wrap { left: 50%; right: auto; translate: -50%; }
+
+@media (max-width: 1140px) {
+  .tm-ticks li[data-t="midnight"] { font-size: 0; }
+}
+@media (max-width: 760px) {
+  .dock-nav a { font-size: clamp(.72rem, 2.3vw, .87rem); padding-inline: 2px; }
+  .landing .skybar .clock { font-size: .74rem; line-height: 1.25; }
+  .landing .hint { left: 248px; top: 137px; font-size: .8rem; }
+  .landing .ula-tag { bottom: -25px; font-size: .8rem; }
+  .fishing-console { padding-top: 17px; border: 0; }
+  .fishing-instruction { min-height: 0; }
+  .shore { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .landing .rig { --rig-k: .75; }
+  .landing .bobber::after { inset: -16px; }
+  .catch-art, .catch-art svg { width: 52px; }
+  .fishing-action { gap: 8px; }
+  .launch { min-width: 150px; }
+}

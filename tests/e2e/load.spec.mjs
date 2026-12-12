@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import { setup } from "./helpers.mjs";
 
-const env = await setup();
+// Composite the relief canvas on the GPU path, including on headless Linux.
+const env = await setup({ args: ["--enable-gpu", "--use-angle=swiftshader"] });
 
 await env.test("loads with no console errors or warnings, and every region is there", async () => {
   const p = await env.page("/?debug=1&t=12:00");
@@ -63,7 +64,7 @@ await env.test("with every API down the summary is still sensible (no weather, s
   await p.ctx.close();
 });
 
-await env.test("kept exactly: Fat Boy link and logo, Ula at most 112 px, the logo", async () => {
+await env.test("Fat Boy link and logo, full-width hero boat, Huikau logo", async () => {
   const p = await env.page("/?debug=1&t=12:00");
   const a = p.locator('a[href="https://fatboyfishn.com/"]');
   assert.equal(await a.count(), 1);
@@ -71,9 +72,9 @@ await env.test("kept exactly: Fat Boy link and logo, Ula at most 112 px, the log
   assert.match(await a.getAttribute("rel"), /noopener/);
   assert.equal(await a.locator('img[src$="assets/fatboy-logo.webp"]').count(), 1);
   assert.match(await a.textContent() + await a.getAttribute("aria-label"), /Fat Boy Fishing Club/);
-  // Ula at the helm of her boat (the illustration replaced the 112 px portrait at the owner's request)
+  // The wide hero uses 1.74 times the original 270px art. Pitch changes the bounding box slightly.
   const r = await p.locator("#ula").boundingBox();
-  assert.ok(r.width >= 200 && r.width <= 420 && Math.abs(r.width / r.height - 1.5) < .05, `Ula's boat renders ${r.width}x${r.height}`);
+  assert.ok(r.width >= 465 && r.width <= 485 && Math.abs(r.width / r.height - 1.5) < .06, `Ula's boat renders ${r.width}x${r.height}`);
   assert.equal(await p.locator('img.logo[src$="assets/huikau-logo.webp"]').count() >= 1, true);
   await p.ctx.close();
 });

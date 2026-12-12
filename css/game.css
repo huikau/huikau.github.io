@@ -73,12 +73,12 @@
 
 /* ---------- the catch card ---------- */
 .catch {
-  position: absolute; left: 96px; bottom: 164px; z-index: 5;
-  width: min(340px, calc(100vw - 32px)); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  position: absolute; top: max(177px, 30%); left: 50%; z-index: 7; translate: -50% 0;
+  width: min(380px, 90%); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
   display: flex; gap: var(--space-3); align-items: center;
   border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
   box-shadow: var(--shadow-offset-lg), var(--shadow-soft);
-  opacity: 0; visibility: hidden; transform: translateY(12px) scale(.96); transform-origin: 20% 100%;
+  opacity: 0; visibility: hidden; transform: translateY(12px) scale(.96); transform-origin: center bottom;
   transition: opacity .25s ease, transform .35s var(--ease-spring), visibility 0s linear .35s;
 }
 .catch.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -89,7 +89,7 @@
 .catch-kicker { margin: 0 0 2px; font-size: var(--step--1); font-weight: 700; color: #A8340D; }
 .catch.rare .catch-kicker { color: #9B2347; }
 .catch.visit .catch-kicker { color: #1E6E78; }
-.catch-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.15; }
+.catch-name { overflow-wrap: anywhere; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.15; }
 .catch-en { display: block; font-family: var(--font-text); font-size: var(--step--1); font-weight: 600; color: #3D5558; }
 .catch-text { margin: 4px 0 0; font-size: .95rem; line-height: 1.4; }
 .catch-close {
@@ -129,11 +129,8 @@ button.guide-slot:hover { transform: translateY(-2px); }
 button.guide-slot:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--sand); }
 .guide-slot.is-golden:not(.is-missing) { background: rgba(245, 166, 35, .5); box-shadow: inset 0 0 0 2px var(--mango); }
 .guide-slot.is-golden.is-missing { outline: 2px dashed #5E3A0E; outline-offset: -4px; }
-.guide-slot.arriving svg { opacity: 0; }
 .guide-slot.fresh { animation: g-pop .5s ease-out; }
 @keyframes g-pop { 40% { transform: scale(1.18); } }
-.guide-fly { position: fixed; left: 0; top: 0; z-index: var(--z-toast); width: 72px; pointer-events: none; will-change: transform; filter: drop-shadow(0 4px 6px rgba(11, 34, 38, .35)); }
-.guide-fly svg { display: block; width: 72px; height: 48px; }
 .basket-reset {
   margin-top: var(--space-3); min-height: 44px; padding: 0 var(--space-2); border: 0; background: none;
   color: var(--ink); font: inherit; font-size: var(--step--1); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
@@ -155,8 +152,7 @@ button.guide-slot:focus-visible { outline: 3px solid var(--ink); outline-offset:
 
 /* ---------- small screens ---------- */
 @media (max-width: 720px) {
-  /* a phone is crowded: a compact card that sits right above Ula's canoe, as brief and small as it can be */
-  .catch { left: 0; width: min(330px, calc((100vw - 32px) / .85)); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); bottom: 158px; gap: var(--space-2); }
+  .catch { top: 122px; width: min(304px, 86%); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); gap: var(--space-2); }
   .catch-art, .catch-art svg { width: 80px; }
   .catch-art svg { height: 54px; }
   .catch-name { font-size: 1.1rem; }

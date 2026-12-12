@@ -1,0 +1,160 @@
+/* The dive. Let the light fade from the moving surface into a teal trench. */
+.shore {
+  --paper: #fcf4e1;
+  --rule: #285a582f;
+  --binding: #ae432d;
+  --page-inset: clamp(18px, 2.5vw, 38px);
+  --dock-width: 1216px;
+  --dock-gutter: clamp(21px, 5vw, 76px);
+  --zone-h: clamp(540px, 78svh, 820px);
+  background:
+    radial-gradient(ellipse 65% 26% at 78% 0%, #48e2df3d, transparent),
+    linear-gradient(#116774, #093c48 240px, #062e3b 52%, #041925 100%);
+  padding-top: clamp(120px, 12vw, 172px);
+  column-gap: clamp(18px, 3vw, 48px);
+}
+.shore .deep-ceil { height: 92px; opacity: .54; }
+.shore .ceil { height: 100%; }
+.shore .ceil-foam { stroke-width: 1.5; }
+.shore-head { color: #fff5db; }
+.shore-head .port-label,
+.shore-head .port-label span { color: #ffd798; }
+.shore-head h2 { text-wrap: balance; margin-block: 12px; }
+.shore .dive-link, .reef-caption a {
+  padding: 8px 18px;
+  text-decoration: none;
+  border: 1px solid #9adee4a6;
+  border-radius: 99px;
+  background: #03212c80;
+  font-weight: 650;
+}
+.shore .dive-link:hover, .reef-caption a:hover, .shore .reef-species:hover {
+  color: var(--ink);
+  background: #ffe1a7;
+}
+.shore .bottle__tag { border: 0; padding: 6px 14px; box-shadow: 0 3px 9px #002f384d; }
+
+/* Two pages of Ula's book, with different contents but matching type and paper. */
+.shore :is(.basket, .side, .inst--today) {
+  padding: var(--page-inset);
+  color: var(--ink);
+  background: linear-gradient(105deg, #fffaf0, var(--paper) 64%, #f7ebd0);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px #c4ab84, 0 4px #f0ddbd, 0 18px 36px #00131e5e;
+}
+.shore :is(.basket h2, .side > h2) {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.shore .basket-head { gap: 8px 18px; justify-content: space-between; margin-bottom: 12px; }
+.shore .basket-count {
+  color: #fffaf0;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 3px;
+  padding: 3px 9px;
+  background: #126161;
+}
+.shore .basket-sub { color: #365454; font-size: .98rem; margin-bottom: 22px; }
+.shore .basket-grid h3, .shore .note__label, .shore .side .inst__title {
+  color: var(--binding);
+  text-transform: uppercase;
+  font: 750 .79rem/1.45 var(--font-text);
+  letter-spacing: .11em;
+}
+.shore .basket-grid h3 { display: flex; gap: 12px; align-items: center; }
+.shore .basket-grid h3::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.shore .guide-list { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+.shore .guide-slot {
+  aspect-ratio: 1.22;
+  border-radius: 6px;
+  box-shadow: none;
+  background: #c7ebe5;
+  border: 1px solid #5eaaa1;
+}
+.shore .guide-slot.is-missing {
+  border: 1px dashed #40656245;
+  background: #3373740a;
+}
+.shore .guide-slot.is-missing svg { opacity: .75; }
+.shore .guide-slot.is-golden.is-missing { outline-color: #a46d22; outline-width: 1px; }
+.shore button.guide-slot:hover { background: #ffe0a7; border-color: var(--binding); }
+.shore .note {
+  margin: 36px 10px 30px;
+  border: 0;
+  box-shadow: 0 12px 22px #00131e52;
+  background-color: #ffe4aa;
+}
+.shore .note::before {
+  border: 0;
+  background: repeating-linear-gradient(110deg, #ed9475a6 0 8px, #ffc8a4b5 8px 16px);
+}
+.shore .note__text { font: italic 1.3rem/32px Georgia, serif; }
+.shore .crew { border-color: #90ded854; }
+.shore .crew-arrow { color: #ffc780; }
+
+/* Keep the charts together, with a shared margin along the spine. */
+.shore .side { display: block; }
+.shore .side > .inst {
+  margin-top: 22px;
+  padding: 22px 0 0;
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.shore .side > .inst::after { content: none; }
+.shore .wx__cell { background: #c8e8df6b; border: 1px solid var(--rule); }
+.shore .inst__source a { color: #105f63; }
+.shore .chart--tide .area, .shore .chart--compass .ring { fill: #b4e5dd; }
+.shore .chart--tide .curve { stroke: #146269; }
+.shore .chart--tide .nowdot { fill: #f17851; }
+
+/* Deep-water silhouettes and a brighter fringe of living coral. */
+.shore .deep {
+  --r-far: #0a3944;
+  --r-far-hi: #105463;
+  --r-fan: #b24e5c;
+  --r-fan-hi: #f3907a;
+  --r-stag: #e3a054;
+  --r-table: #116f73;
+  --r-table-hi: #58ad9d;
+  --k-a: #15887e;
+  --k-b: #77dbc0;
+}
+.shore .reef-zone {
+  background: radial-gradient(ellipse at 50% 75%, #0d6578b0, transparent 70%);
+}
+.shore .reef-caption { padding-top: 42px; }
+.shore .reef-caption h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); letter-spacing: -.04em; }
+.shore .reef-caption a { margin-top: 14px; }
+.shore .reef-note { top: 46%; border: 0; box-shadow: var(--shadow-soft); }
+.shore .reef-roster:not([hidden]) { max-width: 1100px; padding: 6px; }
+.shore .reef-roster[hidden] { display: none; }
+@media (max-width: 760px) {
+  .shore { row-gap: 26px; }
+  .shore .basket-head { display: grid; justify-items: start; }
+  .shore .reef-caption { inset-inline: 18px; }
+}
+@media (max-width: 960px) {
+  .shore .surf__grid, .shore .wx { grid-template-columns: 1fr; }
+}
+@media (1240px <= width <= 1410px) {
+  .shore { --dock-gutter: 94px; }
+}
+
+main:has(.shore) + footer {
+  max-width: none;
+  padding: 30px 24px 36px;
+  text-align: center;
+  background: #071d25;
+  color: #bad2ce;
+  border-top: 1px solid #79b6b530;
+}
+footer .postcard-btn--foot { margin: 14px auto 0; }
+footer .finds { margin: 4px auto 0; }
+footer .finds summary { min-height: 44px; }
+footer .finds-body { text-align: left; }

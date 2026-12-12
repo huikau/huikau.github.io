@@ -5,10 +5,10 @@ import { launch, serve, routeApis, API_HOSTS, hostOf } from "../../tools/shots.m
 export const DATE = "2026-11-12";
 export const hst = (hhmm = "12:00", date = DATE) => new Date(`${date}T${hhmm}:00-10:00`);
 
-export async function setup() {
+export async function setup(launchOptions = {}) {
   const server = await serve(0);
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await launch();
+  const browser = await launch(launchOptions);
   let failed = 0;
   const env = {
     base, browser,

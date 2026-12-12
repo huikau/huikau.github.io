@@ -82,28 +82,6 @@ img { display: block; max-width: 100%; }
 /* Ula's boat, its line, the lei and the .ula-tag live in css/scene.css */
 
 
-/* ---------- Fat Boy Fishing Club: the dock sign lives in css/scene.css (crew, WP4) ---------- */
-
-/* ---------- Below the waterline ---------- */
-.shore {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 72px 24px 48px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
-}
-.away h1 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
-  line-height: 1;
-  margin: 0 0 20px;
-  color: var(--mango);
-}
-.away > p { margin: 0; max-width: 34ch; font-size: 1.15rem; color: rgba(247, 238, 219, .88); }
-
 .side { display: grid; gap: 20px; }
 
 footer {
@@ -147,7 +125,6 @@ footer {
   .scene { align-content: center; gap: 64px; }
 }
 @media (max-width: 720px) {
-  .shore { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 56px; }
   .scene { padding-bottom: 30vh; padding-top: 56px; }
   .rig { transform: scale(.85); transform-origin: left bottom; }
 }

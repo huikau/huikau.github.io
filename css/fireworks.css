@@ -1,0 +1,17 @@
+/* Behind the ridge and the boat, above the sky and sea. */
+.scene .fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fireworks canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent 4%, #000 14%, #000 73%, transparent 91%);
+}
+@media (max-width: 720px) {
+  .fireworks canvas { mask-image: linear-gradient(transparent 8%, #000 15%, #000 68%, transparent 77%); }
+}

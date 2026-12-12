@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { setup } from "./helpers.mjs";
 
-const env = await setup();
+const env = await setup({ args: ["--enable-gpu", "--use-angle=swiftshader"] });
 const BASKET = { "huikau-basket": ["mahi", "uhu", "kala", "hee"], "huikau-guide": { mahi: { n: 1 }, uhu: { n: 1 }, kala: { n: 1 }, hee: { n: 1 } } };
 
 async function scrollDown(p, steps = 40) {
@@ -51,6 +51,8 @@ await env.test("the reef shows a school for each caught species and a text summa
   const p = await env.page("/?debug=1&t=12:00", { seed: BASKET });
   await p.waitForFunction(() => document.querySelectorAll("#reef-fish .fish").length > 0);
   const n = await p.locator("#reef-fish .fish").count();
+  await p.locator(".reef-species").first().hover();
+  assert.ok(await p.locator("#reef-fish .tracked .swim-tail").count() > 0);
   assert.ok(n >= 4, `${n} swimmers`);
   assert.equal(await p.locator("#reef-note").isHidden(), true);
   const summary = await p.locator("#reef-summary").textContent();
@@ -61,12 +63,13 @@ await env.test("the reef shows a school for each caught species and a text summa
   await p.ctx.close();
 });
 
-await env.test("an empty basket gets the invitation instead of a reef", async () => {
+await env.test("an empty basket keeps residents separate from catches", async () => {
   const p = await env.page("/?debug=1&t=12:00");
   await p.waitForFunction(() => document.getElementById("reef-zone").dataset.catches === "0");
   assert.equal(await p.locator("#reef-fish .fish").count(), 0);
   await p.locator("#reef-note").scrollIntoViewIfNeeded();
   assert.equal(await p.locator("#reef-note").isVisible(), true);
+  assert.equal(await p.locator(".reef-residents").count(), 1);
   assert.match(await p.locator("#reef-note").textContent(), /Catch a fish/);
   assert.match(await p.locator("#reef-summary").textContent(), /quiet/);
   await p.ctx.close();

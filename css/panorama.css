@@ -1,0 +1,32 @@
+/* A single print. The time machine recolours it without rebuilding the drawing. */
+.landing .land.panorama {
+  bottom: 38%;
+  left: auto;
+  width: 68%;
+  height: min(18.4vw, 35%);
+  z-index: 1;
+  --day: calc(var(--lit) * 100%);
+  --mist: var(--sky-horizon, #ffc48d);
+  --pali: color-mix(in srgb, #4d8e96 var(--day), #101b3a);
+  --ridge: color-mix(in srgb, #267b67 var(--day), #0b1a30);
+  --grass: color-mix(in srgb, #88b344 var(--day), #172643);
+  --ochre: color-mix(in srgb, #ffd178 var(--day), #242d4a);
+  --forest: color-mix(in srgb, #07564b var(--day), #081528);
+  --palm: color-mix(in srgb, #082f35 var(--day), #040f20);
+  --hotel: color-mix(in srgb, #ffefcc var(--day), #122540);
+  --sand: color-mix(in srgb, #ffdf9a var(--day), #274462);
+}
+.landing .panorama .land-svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  overflow: visible;
+}
+.panorama .lamps { opacity: clamp(0, 1.55 - var(--lit) * 2, 1); }
+@media (max-aspect-ratio: 1/1) {
+  .landing .land.panorama { width: 95%; height: 29vw; }
+}
+@media (max-width: 600px) {
+  .landing .land.panorama { width: 115%; height: 36vw; right: -4%; }
+}
