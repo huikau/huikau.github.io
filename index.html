@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Huikau · Gone Fishin’ with Captain Ula</title>
-  <!-- wp:head -->
   <meta name="description" content="Huikau. Gone fishin'. Back when the tide turns. A living view of Honolulu: the sky, the tide, the surf, and Captain Ula's fishing game.">
   <meta name="theme-color" content="#0E2B30">
   <meta name="color-scheme" content="dark light">
@@ -52,7 +51,6 @@
   <link rel="stylesheet" href="css/fireworks.css">
   <link rel="stylesheet" href="css/garden.css">
   <script type="module" src="js/main.js"></script>
-  <!-- /wp:head -->
 </head>
 <body>
   <header class="masthead" id="top">
@@ -80,7 +78,6 @@
         </a>
       </header>
       <section class="scene" aria-label="The view from Ula’s fishing spot">
-      <!-- wp:sky -->
       <div class="stars" id="stars" aria-hidden="true"></div>
       <svg class="sun" id="sun" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="sun-halo" cx="50" cy="50" r="49"/>
@@ -93,21 +90,17 @@
         <circle class="moon-key" cx="27" cy="27" r="24"/>
       </svg>
       <div class="clouds" id="clouds" aria-hidden="true"></div>
-      <!-- /wp:sky -->
-      <!-- wp:seasonal -->
       <div class="fireworks" id="fireworks" aria-hidden="true"></div>
       <div class="shooting" id="shooting" aria-hidden="true"></div>
       <svg class="iwa" id="iwa" viewBox="0 0 120 50" aria-hidden="true" focusable="false">
       </svg>
       <p class="wish" id="wish" role="status" aria-live="polite"></p>
-      <!-- /wp:seasonal -->
       <button type="button" class="view-toggle" id="view-toggle" aria-label="Scenic view" title="Scenic view" aria-pressed="false" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
           <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
         </svg>
       </button>
-      <!-- wp:sound -->
       <button class="sound" id="sound" type="button" aria-pressed="false" title="Ocean sound">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
@@ -116,15 +109,11 @@
         </svg>
         <span class="sr-only">Ocean sound</span>
       </button>
-      <!-- /wp:sound -->
-      <!-- wp:postcard -->
       <button class="postcard-btn postcard-btn--hero" type="button" data-postcard aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
         <span>Send a postcard</span>
       </button>
-      <!-- /wp:postcard -->
 
-      <!-- wp:sky -->
       <div class="skybar">
         <p class="clock"><span class="friday" id="friday" hidden>It's Aloha Friday</span><span id="clock-text"></span></p>
         <div class="moments" hidden>
@@ -134,16 +123,12 @@
         </div>
         <div class="timemachine" id="timemachine" hidden></div>
       </div>
-      <!-- /wp:sky -->
 
-      <!-- wp:land -->
       <div class="land" id="land" aria-hidden="true"></div>
       <div class="logo-wrap">
         <img class="logo logo-halo" src="assets/huikau-logo.webp" width="1400" height="497" alt="" aria-hidden="true">
         <img class="logo" src="assets/huikau-logo.webp" width="1400" height="497" alt="Huikau">
-        <!-- wp:seasonal -->
         <button class="pine" id="pine" type="button" aria-label="Make it rain pineapples"></button>
-        <!-- /wp:seasonal -->
       </div>
       <!-- The logo's night treatment: a cream sticker keyline with a thin ink line outside it, cut from the logo's own alpha. -->
       <svg class="land-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -174,24 +159,19 @@
         </defs>
       </svg>
       <div class="scene-grain grain" aria-hidden="true"></div>
-      <!-- /wp:land -->
 
-      <!-- wp:water -->
       <div class="sea" aria-hidden="true">
-        <!-- wp:seasonal -->
         <span class="greenflash" id="greenflash">
           <svg viewBox="0 0 120 16" aria-hidden="true" focusable="false">
             <path class="gf-outer" d="M2 10Q60-4 118 10Q60 16 2 10Z"/>
             <path class="gf-inner" d="M28 9.5Q60 2 92 9.5Q60 13 28 9.5Z"/>
           </svg>
         </span>
-        <!-- /wp:seasonal -->
         <svg class="wave back" viewBox="0 0 2880 200" preserveAspectRatio="none">
           <path class="w-fill" d="M0 44 C120 14 240 14 360 44 S600 74 720 44 S960 14 1080 44 S1320 74 1440 44 S1680 14 1800 44 S2040 74 2160 44 S2400 14 2520 44 S2760 74 2880 44 V200 H0 Z"/>
           <path class="w-foam" d="M0 44 C120 14 240 14 360 44 S600 74 720 44 S960 14 1080 44 S1320 74 1440 44 S1680 14 1800 44 S2040 74 2160 44 S2400 14 2520 44 S2760 74 2880 44" transform="translate(0 7)"/>
           <path class="w-crest" d="M0 44 C120 14 240 14 360 44 S600 74 720 44 S960 14 1080 44 S1320 74 1440 44 S1680 14 1800 44 S2040 74 2160 44 S2400 14 2520 44 S2760 74 2880 44"/>
         </svg>
-        <!-- wp:seasonal -->
         <div class="whale" id="whale" aria-hidden="true">
           <svg class="sounding" viewBox="0 0 320 184" focusable="false">
             <defs>
@@ -252,7 +232,6 @@
             <path class="bt-stripe" d="M14 96L137 96"/>
           </svg>
         </div>
-        <!-- /wp:seasonal -->
         <svg class="wave mid" viewBox="0 0 2880 200" preserveAspectRatio="none">
           <path class="w-fill" d="M0 40 C80 18 160 18 240 40 S400 62 480 40 S640 18 720 40 S880 62 960 40 S1120 18 1200 40 S1360 62 1440 40 S1600 18 1680 40 S1840 62 1920 40 S2080 18 2160 40 S2320 62 2400 40 S2560 18 2640 40 S2800 62 2880 40 V200 H0 Z"/>
           <path class="w-foam" d="M0 40 C80 18 160 18 240 40 S400 62 480 40 S640 18 720 40 S880 62 960 40 S1120 18 1200 40 S1360 62 1440 40 S1600 18 1680 40 S1840 62 1920 40 S2080 18 2160 40 S2320 62 2400 40 S2560 18 2640 40 S2800 62 2880 40" transform="translate(0 7)"/>
@@ -265,26 +244,16 @@
           <path class="w-crest" d="M0 26 C60 10 120 10 180 26 S300 42 360 26 S480 10 540 26 S660 42 720 26 S840 10 900 26 S1020 42 1080 26 S1200 10 1260 26 S1380 42 1440 26 S1560 10 1620 26 S1740 42 1800 26 S1920 10 1980 26 S2100 42 2160 26 S2280 10 2340 26 S2460 42 2520 26 S2640 10 2700 26 S2820 42 2880 26"/>
         </svg>
       </div>
-      <!-- /wp:water -->
 
-      <!-- wp:sky -->
       <div class="showers" id="showers" aria-hidden="true" hidden></div>
-      <!-- /wp:sky -->
 
-      <!-- wp:game -->
       <div class="rig" id="rig">
-        <svg class="line" viewBox="0 0 320 150" aria-hidden="true">
-          <line class="rod" x1="78" y1="70" x2="150" y2="6"/>
-          <path class="cord" d="M150 6 Q200 120 284 100"/>
-        </svg>
-        <!-- wp:land -->
         <div class="ula-frame" id="ula-frame">
           <img class="ula ula-boat" id="ula" src="assets/img/ula-boat.webp" width="270" height="180" decoding="async" alt="Captain Ula at the helm of her center-console boat, rod bent, in her skull-and-crossbones cap">
           <svg class="lei" id="lei" viewBox="0 0 320 150" aria-hidden="true" hidden></svg>
         </div>
         <svg class="canoe" id="canoe" viewBox="0 0 320 150" aria-hidden="true"></svg>
         <span class="ula-tag">Captain Ula</span>
-        <!-- /wp:land -->
         <svg class="reel-ring" id="reel-ring" viewBox="-70 -70 140 140" aria-hidden="true" focusable="false">
           <ellipse class="ring-ripple r1" cx="0" cy="14" rx="14" ry="5"/>
           <ellipse class="ring-ripple r2" cx="0" cy="14" rx="14" ry="5"/>
@@ -355,7 +324,6 @@
         <a class="dive-link" href="#reef">Dive to the reef <span aria-hidden="true">↓</span></a>
       </header>
       <div class="away">
-        <!-- wp:reef -->
         <div class="deep" id="deep">
           <div class="deep-ceil" aria-hidden="true">
   <svg class="ceil ceil-c" viewBox="0 0 2880 190" preserveAspectRatio="none"><path class="ceil-fill ceil-a" d="M0 0 V150 C118.8 134 241.2 134 360 150 C478.8 166 601.2 166 720 150 C838.8 134 961.2 134 1080 150 C1198.8 166 1321.2 166 1440 150 C1558.8 134 1681.2 134 1800 150 C1918.8 166 2041.2 166 2160 150 C2278.8 134 2401.2 134 2520 150 C2638.8 166 2761.2 166 2880 150 V0 Z"/><path class="ceil-foam" d="M0 150 C118.8 134 241.2 134 360 150 C478.8 166 601.2 166 720 150 C838.8 134 961.2 134 1080 150 C1198.8 166 1321.2 166 1440 150 C1558.8 134 1681.2 134 1800 150 C1918.8 166 2041.2 166 2160 150 C2278.8 134 2401.2 134 2520 150 C2638.8 166 2761.2 166 2880 150"/></svg>
@@ -398,9 +366,7 @@
           <div class="gauge-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="gauge-mark" id="gauge-mark"><span class="gauge-read" id="gauge-read">0 m</span></div>
         </div>
-        <!-- /wp:reef -->
 
-        <!-- wp:basket -->
         <div class="basket" id="basket">
           <div class="basket-head">
             <h2 id="basket-title" tabindex="-1">Ula’s field guide</h2>
@@ -418,7 +384,6 @@
             <button class="btn btn--secondary" id="guide-close" type="button">Close</button>
           </dialog>
         </div>
-        <!-- /wp:basket -->
 
         <aside class="note" aria-labelledby="note-label">
           <p class="note__label" id="note-label">Ula's pick</p>
@@ -438,7 +403,6 @@
 
       <section class="side" id="conditions" aria-labelledby="conditions-title">
         <h2 class="heading" id="conditions-title">On the water</h2>
-        <!-- wp:instruments -->
         <div class="bottle">
           <button class="bottle__btn" id="bottle-open" type="button" aria-haspopup="dialog" aria-expanded="false">
             <span class="bottle__tag">Today's word</span>
@@ -473,7 +437,6 @@
           </dialog>
         </div>
 
-        <!-- wp:instruments -->
         <section class="paper-card inst inst--surf" id="surf" aria-labelledby="surf-label" data-state="loading">
           <header class="inst__head">
             <h2 class="inst__title heading" id="surf-label">Surf report off Honolulu</h2>
@@ -499,7 +462,6 @@
           <div class="inst__body" id="weather-body"></div>
           <p class="inst__source">Conditions from the <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">National Weather Service</a><span id="weather-forecast-source" hidden>; wind and temperature from the <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> hourly forecast</span>.</p>
         </section>
-        <!-- /wp:instruments -->
       </section>
       <div class="reef-caption" id="reef">
         <h2 class="heading">Ula’s reef</h2>
@@ -511,13 +473,10 @@
   </main>
 
   <footer>© <span id="year">2026</span> Huikau. Made on island time.
-    <!-- wp:postcard -->
     <button class="postcard-btn postcard-btn--foot" type="button" data-postcard aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <span>Send a postcard</span>
     </button>
-    <!-- /wp:postcard -->
-    <!-- wp:seasonal -->
     <details class="finds" id="finds">
       <summary>Things to find <span class="finds-count" id="finds-count"></span></summary>
       <div class="finds-body">
@@ -526,7 +485,6 @@
         <p class="sr-only" id="finds-status" role="status" aria-live="polite"></p>
       </div>
     </details>
-    <!-- /wp:seasonal -->
   </footer>
 </body>
 </html>

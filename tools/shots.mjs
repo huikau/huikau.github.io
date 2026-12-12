@@ -40,10 +40,6 @@ const compare = opt("compare", "");
 const settle = Number(opt("settle", "1800"));
 const DATE = opt("date", "2026-11-12");
 
-// The pre-WP1 page (assets/site.js) ignores ?t=, but it reads the frozen clock, so it
-// still renders the right sky for each state's time.
-const legacy = existsSync(join(root, "assets/site.js"));
-
 const viewports = (opt("vp", "1440x900,1024x768,390x844")).split(",").map((s) => {
   const [width, height] = s.split("x").map(Number);
   return { width, height, name: s };
@@ -222,7 +218,7 @@ export async function sheet(browser, entries, out, w = 480, cols = 4) {
 async function main() {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await launch();
+  const browser = await launch({ args: ["--enable-gpu", "--use-angle=swiftshader"] });
   const outDir = join(root, "shots", label);
   const log = [];
   const jobs = [];
@@ -238,7 +234,7 @@ async function main() {
   }));
   log.sort((a, b) => (a.viewport + a.state).localeCompare(b.viewport + b.state));
 
-  const report = { label, legacy, apis, date: DATE, shots: log };
+  const report = { label, apis, date: DATE, shots: log };
   if (compare) {
     report.compare = [];
     for (const e of log) {
@@ -260,7 +256,7 @@ async function main() {
 
   const problems = log.filter((e) => e.errors.length || e.console.length);
   const external = [...new Set(log.flatMap((e) => e.external))].sort();
-  console.log(`${log.length} shots in shots/${label}/ (${legacy ? "legacy page, time from frozen clock" : "?t= native"}, apis: ${apis})`);
+  console.log(`${log.length} shots in shots/${label}/ (apis: ${apis})`);
   console.log(`external requests: ${external.length ? external.join(", ") : "none"}`);
   for (const e of problems) console.log(`  ${e.viewport} ${e.state}: ${[...e.errors, ...e.console].join(" | ")}`);
   if (!problems.length) console.log("no console errors, warnings or page errors");

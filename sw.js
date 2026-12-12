@@ -14,7 +14,7 @@
 //                       x-huikau-sw: cache and x-huikau-sw-time: <ms when it was fetched>; js/core/store.js turns those
 //                       into status "cached"
 //   never stored        opaque responses, anything not 200 OK, partial content, non-GET requests
-const VERSION = "2026-12-12.5";
+const VERSION = "2026-12-12.6";
 const STATIC_CACHE = `huikau-static-${VERSION}`;
 const API_CACHE = "huikau-api"; // not versioned: the last good tide, surf and weather survive a deploy
 

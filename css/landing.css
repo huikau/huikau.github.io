@@ -36,7 +36,6 @@
   letter-spacing: -.037em;
 }
 .landing h1 em { display: block; color: var(--dock-coral); font-style: normal; }
-.landing-deck { max-width: 34ch; margin: 0; color: #345153; font-size: clamp(1rem, 1.65vw, 1.3rem); line-height: 1.43; }
 
 .landing .scene { isolation: isolate; padding: 0; }
 .landing .logo-wrap { translate: none; }

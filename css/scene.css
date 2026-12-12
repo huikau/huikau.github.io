@@ -1,4 +1,3 @@
-/* scene.css — see fable5.2-plan.md section 6 for ownership. */
 
 /* ---------- sky (WP3) ---------- */
 /* The sky is computed in JS from the sun's altitude and written to :root as --sky-top, --sky-mid,
@@ -327,9 +326,6 @@
   .rig .ula-tag { transform-origin: left top; }
 }
 @media (min-width: 1500px) { .rig { --rig-k: 1.45; } }
-
-/* the rod and line are part of the boat's overlay now */
-.rig > svg.line { display: none; }
 
 @media (max-width: 720px) {
   .logo-halo { filter: url(#sticker-sm); }

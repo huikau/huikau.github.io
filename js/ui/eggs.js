@@ -34,7 +34,6 @@ const known = new Set(SECRETS.map((s) => s.id));
 let found = new Set((store.get(FOUND_KEY, []) || []).filter((id) => known.has(id)));
 
 export const isFound = (id) => found.has(id);
-export const foundIds = () => [...found];
 /** Test hook: reload the found set from storage (or clear it). */
 export function resetFound(ids = null) {
   found = new Set((ids ?? store.get(FOUND_KEY, []) ?? []).filter((id) => known.has(id)));

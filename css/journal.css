@@ -92,8 +92,6 @@
   background: repeating-linear-gradient(110deg, #ed9475a6 0 8px, #ffc8a4b5 8px 16px);
 }
 .shore .note__text { font: italic 1.3rem/32px Georgia, serif; }
-.shore .crew { border-color: #90ded854; }
-.shore .crew-arrow { color: #ffc780; }
 
 /* Keep the charts together, with a shared margin along the spine. */
 .shore .side { display: block; }
@@ -131,7 +129,6 @@
 .shore .reef-caption { padding-top: 42px; }
 .shore .reef-caption h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); letter-spacing: -.04em; }
 .shore .reef-caption a { margin-top: 14px; }
-.shore .reef-note { top: 46%; border: 0; box-shadow: var(--shadow-soft); }
 .shore .reef-roster:not([hidden]) { max-width: 1100px; padding: 6px; }
 .shore .reef-roster[hidden] { display: none; }
 @media (max-width: 760px) {

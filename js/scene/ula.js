@@ -53,8 +53,6 @@ export function initUla({ bus, clock } = {}) {
   const frame = $("ula-frame"), svg = $("canoe"), rig = $("rig");
   if (!frame || !svg) return null;
   svg.innerHTML = boatMarkup();
-  // the rod and line used to be a separate drawing inside the rig; the boat's overlay draws the line now
-  rig?.querySelectorAll(":scope > svg.line").forEach((n) => n.remove());
 
   let state = "idle";
   const setLine = (next) => {

@@ -63,7 +63,6 @@ body { --inset: clamp(20px, 5vw, 104px); }
 .landing .port-label span { color: #ffcd73; }
 .landing h1 { font-size: min(10vw, 15svh, 176px); margin: .16em 0 .2em; text-shadow: 0 .04em #072c39, 0 .07em .2em #092c3a66; }
 .landing h1 em { color: #ffcb71; }
-.landing-deck { color: inherit; font-weight: 600; }
 .fishing-console { bottom: 4%; border: 0; }
 .launch { background: #ffc565; border-radius: 36px; padding: 12px 22px; box-shadow: 0 4px #042833; font-size: 1.1rem; }
 .log-link span { background: #093844; color: #bcf6ec; }

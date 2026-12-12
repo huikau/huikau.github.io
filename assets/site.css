@@ -104,17 +104,6 @@ footer {
   text-shadow: var(--ink-shadow);
 }
 .lost p { margin: 0 0 26px; font-size: 1.15rem; color: var(--on-sky); text-shadow: var(--ink-shadow); }
-.home-btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: var(--abyss);
-  color: var(--sand);
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 10px 24px rgba(14, 43, 48, .35);
-}
-.home-btn:hover { background: var(--deep); }
 
 /* clean frame for capturing the link-preview image (?og=1) */
 .og .clock, .og .hint, .og .crew { display: none; }
