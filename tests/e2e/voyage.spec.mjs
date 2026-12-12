@@ -81,4 +81,20 @@ await env.test("holiday dates on a phone, including reduced motion", async () =>
   }
 });
 
+await env.test("Reef links accelerate, accept interruption and return to the boat", async () => {
+  const p = await env.page();
+  try {
+    await p.locator('nav a[href="#reef"]').click();
+    await p.waitForFunction(() => scrollY > 0);
+    await p.mouse.wheel(0, 40);
+    await p.waitForTimeout(1700);
+    assert.ok(await p.evaluate(() => document.querySelector("#reef").getBoundingClientRect().top > 100));
+    await p.locator(".dive-link").click();
+    await p.waitForFunction(() => document.activeElement.id === "reef");
+    await p.locator('#reef a[href="#fishing"]').click();
+    await p.waitForFunction(() => document.activeElement.id === "fishing");
+    assert.equal(await p.evaluate(() => location.hash), "#fishing");
+  } finally { await p.context().close(); }
+});
+
 await env.done("Voyage");

@@ -71,7 +71,7 @@ export function initTackle(rig,svg) {
     const {x,y,roll,slack,water,depth,wet,impact} = trajectory(state,age,t,tx,ty,power);
     if (state==="reel" && catchId) {
       if (hook!==catchId) {
-        prize.innerHTML=fishSVG(catchId,{size:53});
+        prize.innerHTML=fishSVG(catchId,{size:53,living:true});
         hook=catchId;
       }
       const u=unit(age*1000/REEL_MS);

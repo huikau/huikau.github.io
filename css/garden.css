@@ -61,3 +61,14 @@
   background:#052837ed;
 }
 .shore .reef-species { flex:none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.swimming,.catch-art,.guide-art) .find-arm {
+    animation: curl-arm 2.8s ease-in-out infinite alternate;
+  }
+  :is(.swimming,.catch-art,.guide-art) .find-feeler {
+    animation: sweep-feeler 2s ease-in-out infinite alternate;
+  }
+}
+@keyframes curl-arm { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+@keyframes sweep-feeler { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }

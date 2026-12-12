@@ -3,7 +3,7 @@ import { $, params } from "./core/dom.js";
 import { clock } from "./core/clock.js";
 import { bus } from "./core/bus.js";
 import { store } from "./core/store.js";
-import { motion } from "./core/motion.js";
+import { motion, initSectionLinks } from "./core/motion.js";
 import { astro } from "./core/astro.js";
 import { createPerf } from "./core/perf.js";
 import { weather, weatherPresets, loadWeather, applyParsed, loadForecast, forecast } from "./data/weather.js";
@@ -110,6 +110,7 @@ if (moments) {
 }
 mod.surface = initLagoon() || initSurface({ clock, bus, weather });
 mod.dive = initDive({ bus });
+initSectionLinks();
 if (document.getElementById("reef-zone")) initGarden();
 mod.reef = initReef({ bus, openSpecies: mod.fishing?.basket.open });
 mod.summary = initSummary({ clock, bus, weather, surf, tides });

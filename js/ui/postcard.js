@@ -376,7 +376,7 @@ async function drawCatches(ctx, P, sea, species) {
   const size = 112, top = sea + (P.h - sea) * .64, left = 400;
   const slot = (P.w - left - 50) / species.length;
   for (let i = 0; i < species.length; i++) {
-    const img = await loadImage(svgUrl(fishSVG(species[i], { size })));
+    const img = await loadImage(svgUrl(fishSVG(species[i], { size, living: true })));
     const x = left + slot * i + (slot - size) / 2, y = top + (i % 2 ? 14 : -6);
     ctx.save();
     if (i % 2) { ctx.translate(x + size, 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, y, size, size * 2 / 3); }
