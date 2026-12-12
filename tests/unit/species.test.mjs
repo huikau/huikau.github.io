@@ -68,3 +68,14 @@ test("living fish keep species details, locally scoped lighting and flat silhoue
     assert.doesNotMatch(fishSVG(s, { living: true, silhouette: true }), /Gradient|swim-tail/);
   }
 });
+
+test("odd finds and invertebrates keep lighting and motion out of locked slots", () => {
+  for (const s of species.filter(s => s.art.t === "item" && s.id !== "honu")) {
+    const art = fishSVG(s, { living: true });
+    assert.match(art, /fill="url\(#fa\d+glaze\)"/, s.id);
+    assert.doesNotMatch(art, /undefined|NaN/);
+    assert.doesNotMatch(fishSVG(s, { living: true, silhouette: true }), /Gradient|find-arm|find-feeler/);
+  }
+  assert.match(fishSVG("hee", {living:true}), /find-arm/);
+  assert.match(fishSVG("ula", {living:true}), /find-feeler/);
+});

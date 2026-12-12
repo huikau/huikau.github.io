@@ -1,3 +1,4 @@
+import { passage } from "../../js/core/motion.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildLandSvg, litFromAltitude, stickerFromAltitude, nearRidgeY, farRidgeY, VIEW } from "../../js/scene/land.js";
@@ -80,4 +81,12 @@ test("the bait shadow circles continuously, flexes and closes on a bite", async 
     assert.equal(Math.abs(quarryPose(t+.45,.45).x),0);
     assert.ok(quarryPose(t+1,1).y > quarryPose(t+.45,.45).y);
   }
+});
+
+test("section travel accelerates through three quarters and lands gently", () => {
+  assert.equal(passage(0), 0);
+  assert.equal(passage(1), 1);
+  assert.ok(passage(.25) < .1);
+  assert.ok(passage(.75) - passage(.5) > passage(.5) - passage(.25));
+  assert.ok(passage(.95) > .98);
 });

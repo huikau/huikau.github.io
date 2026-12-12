@@ -273,7 +273,7 @@ export function initReef({ bus, ids, openSpecies } = {}) {
 
   // the sprites for the lone slipper and the honu
   const slip = document.getElementById("reef-slipper");
-  if (slip && !slip.firstChild) slip.innerHTML = fishSVG(SLIPPER_ID, { size: 64 });
+  if (slip && !slip.firstChild) slip.innerHTML = fishSVG(SLIPPER_ID, { size: 64, living: true });
   const hon = document.getElementById("reef-honu");
   if (hon && !hon.firstChild) hon.innerHTML = fishSVG("honu", { size: 120 });
 
