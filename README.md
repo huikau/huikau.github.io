@@ -59,4 +59,3 @@ If you already have Chromium, set `CHROME_PATH` to its executable and skip the b
 - [Game](js/game/) handles casting, catches and the field guide.
 - [Seasonal effects](js/ui/seasons.js) follow the Honolulu calendar.
 - [Service worker](sw.js) caches the site for offline visits. Update its asset list when files change and bump the cache version for a release.
-- [Astra design notes](PLAN_ASTRA6.3.md) cover the artwork, interactions and review checklist.
