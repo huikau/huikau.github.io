@@ -1,0 +1,9 @@
+/* Keep the original SVG sea for scriptless browsers and the lost-at-sea page. */
+.landing .sea.lagoon > .wave { display: none; }
+.landing .sea.lagoon { bottom: 0; overflow: visible; }
+.landing .lagoon > .glints { z-index: 0; pointer-events: none; }
+.landing .lagoon :is(.whale, .boat) { z-index: 1; }
+.landing .lagoon .whale { overflow: hidden; }
+.landing .lagoon .greenflash { top: 0; }
+.landing .scene:has(.lagoon) .ula-wash { fill: transparent; }
+.landing .scene:has(.lagoon) .ula-wash-crest { stroke: #e7fffad9; stroke-width: 1.5; }

@@ -1,0 +1,63 @@
+/* Keep the inline reef as a fallback until the garden has been painted. */
+.reef-garden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.reef-zone:has(.reef-garden) > :is(.reef, .deep-kelp) { display: none; }
+.shore .deep:has(.reef-garden) .deep-dim--depth { mask-image: linear-gradient(black calc(100% - var(--zone-h)), transparent); }
+.shore .deep:has(.reef-garden) .deep-dim--night { mask-image: linear-gradient(black calc(100% - var(--zone-h)), #0004); }
+
+/* Keep the swimming lanes below the title and controls. Undo the vertical
+   compression on each sprite so that only the travel paths change. */
+.reef-zone:has(.reef-garden) .reef-fish {
+  transform-origin: center 90%;
+  scale: 1 .62;
+}
+.reef-zone:has(.reef-garden) .fish svg { scale: 1 calc(1 / .62); }
+.reef-zone:has(.reef-garden) .reef-honu { margin-top: calc(var(--zone-h) * .2); }
+.reef-residents { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.shore #reef-note { color:#cdffff; margin:8px auto 0; font-size:clamp(.86rem,1.4vw,1.05rem); text-shadow:0 2px 5px #041a2b; }
+
+/* Each joint pivots at the attachment point in its species' own viewBox. */
+@media (prefers-reduced-motion:no-preference) {
+  :is(.swimming,.catch-art,.guide-art) .swim-tail {
+    animation: tail-beat var(--beat,.78s) var(--lag,0s) ease-in-out infinite;
+  }
+  :is(.swimming,.catch-art,.guide-art) .swim-paddle {
+    animation: fin-stroke calc(var(--beat,.78s) * 1.6) var(--lag,0s) ease-in-out infinite;
+  }
+}
+@keyframes tail-beat {
+  0%,100% { transform: rotate(-7deg) scaleX(.69); }
+  25%,75% { transform: scaleX(1.05); }
+  50% { transform: rotate(8deg) scaleX(.78); }
+}
+@keyframes fin-stroke {
+  0%,100% { transform: rotate(-12deg) scaleY(.65); }
+  50% { transform: rotate(21deg) scaleY(1.15); }
+}
+:is(.catch-art,.guide-art) svg { filter:drop-shadow(0 5px 3px #03263a32); }
+.shore .reef-species { display:inline-flex; gap:5px; align-items:center; }
+.shore .reef-species svg { width:36px; height:24px; }
+.reef-zone .reef-fish { z-index:1; }
+.reef-zone .fish svg { filter:saturate(1.38) brightness(1.13) drop-shadow(0 5px 4px #03243d52); }
+.reef-zone .tracked svg { filter:saturate(1.5) brightness(1.25) drop-shadow(0 0 6px #ffeb94); }
+@media(max-width:600px) {
+  .shore .reef-species { padding:4px 7px; gap:2px; font-size:.76rem; }
+  .shore .reef-species svg { width:26px; height:18px; }
+}
+
+/* Reserve the open water between the guide and the sandy channel. */
+.shore .reef-caption:has(.reef-roster:not([hidden])) {
+  position:static;
+  grid-column:1 / -1;
+  padding-top:12px;
+  margin-bottom:-165px;
+}
+.shore .reef-caption:has(.reef-roster:not([hidden])) a {
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  white-space:nowrap;
+  background:#052837ed;
+}
+.shore .reef-species { flex:none; }

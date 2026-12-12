@@ -59,8 +59,6 @@ body { background: var(--ink); }
 }
 @media (max-width: 720px) { .shore { padding-top: 200px; } }
 
-.away h1 { color: var(--mango); text-shadow: 0 2px 0 var(--ink); }
-
 .deep {
   position: absolute;
   inset: 0;
@@ -155,7 +153,7 @@ body { background: var(--ink); }
 @keyframes kelp-sway { from { rotate: -2.5deg; } to { rotate: 3deg; } }
 
 .reef-note {
-  position: absolute; left: 50%; top: 16%; translate: -50% 0; z-index: 2;
+  position: absolute; left: 50%; top: 29%; translate: -50% 0; z-index: 2;
   width: max-content; max-width: min(340px, 80vw); margin: 0;
   padding: var(--space-4) var(--space-5); text-align: center; font-size: var(--step-0); line-height: 1.35;
 }

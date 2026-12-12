@@ -9,7 +9,7 @@ import { store } from "../core/store.js";
 import { clockTime } from "../core/clock.js";
 import { speciesById } from "../data/species.js";
 import { fishSVG } from "../game/fishart.js";
-import { nearRidgeY, VIEW } from "../scene/land.js";
+import { nearRidgeY } from "../scene/land.js";
 import { BOAT } from "../scene/ula.js";
 
 export const W = 1200, H = 1500;
@@ -102,7 +102,7 @@ const loadImage = (src) => new Promise((ok, no) => {
 });
 const svgUrl = (xml) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
 
-const PROPS = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "opacity", "display", "visibility"];
+const PROPS = ["fill", "stop-color", "stop-opacity", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "opacity", "display", "visibility"];
 
 /** Serialise a live SVG with its computed colours inlined (an SVG used as an image cannot see the page's CSS). */
 async function svgToImage(svg, width, height, viewBox) {
@@ -276,10 +276,10 @@ function drawRain(ctx, P, sea) {
 async function drawLand(ctx, P, sea) {
   const svg = document.querySelector("#land .land-svg");
   if (!svg) return;
-  // wider than the picture (the page's land is 100% wide of a landscape hero), centred so Lēʻahi sits left of the middle
-  const w = P.w * 1.3, h = w * VIEW.h / VIEW.w, x = P.w * .4 - w * (660 / VIEW.w);
+  // Align the printed shoreline to the postcard sea, independent of the live viewport.
+  const w = P.w, h = w * svg.viewBox.baseVal.height / svg.viewBox.baseVal.width;
   const img = await svgToImage(svg, w, h);
-  ctx.drawImage(img, x, P.h * .83 - h, w, h);
+  ctx.drawImage(img, 0, sea - h + 1, w, h);
 }
 
 async function drawLogo(ctx, P) {

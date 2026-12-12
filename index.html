@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Huikau</title>
+  <title>Huikau · Gone Fishin’ with Captain Ula</title>
   <!-- wp:head -->
   <meta name="description" content="Huikau. Gone fishin'. Back when the tide turns. A living view of Honolulu: the sky, the tide, the surf, and Captain Ula's fishing game.">
   <meta name="theme-color" content="#0E2B30">
@@ -43,20 +43,43 @@
   <link rel="stylesheet" href="css/sound.css">
   <link rel="stylesheet" href="css/seasonal.css">
   <link rel="stylesheet" href="css/postcard.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/cinematic.css">
+  <link rel="stylesheet" href="css/panorama.css">
+  <link rel="stylesheet" href="css/lagoon.css">
+  <link rel="stylesheet" href="css/journal.css">
+  <link rel="stylesheet" href="css/voyage.css">
+  <link rel="stylesheet" href="css/fireworks.css">
+  <link rel="stylesheet" href="css/garden.css">
   <script type="module" src="js/main.js"></script>
   <!-- /wp:head -->
 </head>
 <body>
-  <!--
-    Redesign mount points (see fable5.2-plan.md section 6). Each region between
-    <!- - wp:NAME - -> and <!- - /wp:NAME - -> belongs to one work package. A name may
-    appear more than once; a region nested inside another belongs to the inner name.
-    Owners: head WP10 · sky WP3 · land, crew WP4 · water, reef WP5 · game, basket WP6 ·
-    instruments WP7 · sound WP8 · seasonal WP9 · postcard WP10.
-  -->
+  <header class="masthead" id="top">
+    <div class="masthead-inner">
+      <nav class="dock-nav" aria-label="Explore Huikau">
+        <a href="#basket">Field guide</a>
+        <a href="#reef">Reef</a>
+        <a href="#conditions">Conditions</a>
+      </nav>
+    </div>
+  </header>
   <main>
     <p class="sr-only" id="right-now">Right now in Honolulu: loading the view.</p>
-    <section class="scene" aria-label="The view from Ula's fishing spot">
+    <div class="landing" id="fishing">
+      <header class="landing-intro">
+        <p class="port-label"><span aria-hidden="true">✷</span> HONOLULU, HAWAIʻI</p>
+        <h1>Gone <em>fishin’.</em></h1>
+        <a class="crew" href="https://fatboyfishn.com/" target="_blank" rel="noopener" aria-label="Fat Boy Fishing Club: shop the gear (opens in a new tab)">
+          <img class="crew-logo" src="assets/fatboy-logo.webp" width="158" height="200" alt="">
+          <span>
+            <span class="crew-line">Captain Ula’s gear</span>
+            <strong class="crew-name">Fat Boy Fishing Club</strong>
+          </span>
+          <span class="crew-arrow" aria-hidden="true">↗</span>
+        </a>
+      </header>
+      <section class="scene" aria-label="The view from Ula’s fishing spot">
       <!-- wp:sky -->
       <div class="stars" id="stars" aria-hidden="true"></div>
       <svg class="sun" id="sun" viewBox="0 0 100 100" aria-hidden="true">
@@ -72,16 +95,18 @@
       <div class="clouds" id="clouds" aria-hidden="true"></div>
       <!-- /wp:sky -->
       <!-- wp:seasonal -->
-      <div class="lights" id="lights" aria-hidden="true"></div>
       <div class="fireworks" id="fireworks" aria-hidden="true"></div>
       <div class="shooting" id="shooting" aria-hidden="true"></div>
       <svg class="iwa" id="iwa" viewBox="0 0 120 50" aria-hidden="true" focusable="false">
-        <path class="iwa-wing" d="M2 20C20 8 40 12 52 22L60 24L68 22C80 12 100 8 118 20C100 18 82 22 70 30L65 34L67 48L60 39L53 48L55 34L50 30C38 22 20 18 2 20Z"/>
-        <path class="iwa-hi" d="M10 19C26 14 38 17 49 23M110 19C94 14 82 17 71 23"/>
-        <ellipse class="iwa-pouch" cx="60" cy="27" rx="3.2" ry="2.6"/>
       </svg>
       <p class="wish" id="wish" role="status" aria-live="polite"></p>
       <!-- /wp:seasonal -->
+      <button type="button" class="view-toggle" id="view-toggle" aria-label="Scenic view" title="Scenic view" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+          <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+        </svg>
+      </button>
       <!-- wp:sound -->
       <button class="sound" id="sound" type="button" aria-pressed="false" title="Ocean sound">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -102,6 +127,11 @@
       <!-- wp:sky -->
       <div class="skybar">
         <p class="clock"><span class="friday" id="friday" hidden>It's Aloha Friday</span><span id="clock-text"></span></p>
+        <div class="moments" hidden>
+          <button type="button" data-moment="dawn">Dawn</button>
+          <button type="button" data-moment="sunset">Sunset</button>
+          <button type="button" data-moment="stars">Starlight</button>
+        </div>
         <div class="timemachine" id="timemachine" hidden></div>
       </div>
       <!-- /wp:sky -->
@@ -163,20 +193,52 @@
         </svg>
         <!-- wp:seasonal -->
         <div class="whale" id="whale" aria-hidden="true">
-          <svg class="spout" viewBox="0 0 60 70" focusable="false">
-            <path class="sp-a" d="M30 70C24 52 26 40 30 22C34 40 36 52 30 70Z"/>
-            <path class="sp-b" d="M30 30C20 22 10 22 4 30C12 28 20 32 28 44ZM30 30C40 22 50 22 56 30C48 28 40 32 32 44Z"/>
-            <path class="sp-c" d="M30 14C26 8 28 4 30 0C32 4 34 8 30 14Z"/>
-          </svg>
-          <svg class="humpback" viewBox="0 0 120 50" focusable="false">
-            <path class="wh-body" d="M4 50C10 26 44 14 74 22C92 27 106 38 116 50Z"/>
-            <path class="wh-belly" d="M4 50C10 40 30 34 54 36C80 38 104 42 116 50Z"/>
-            <path class="wh-fin" d="M72 22L80 8L90 25Z"/>
-            <path class="wh-line" d="M16 40Q36 30 58 34M30 46Q54 38 80 42"/>
-          </svg>
-          <svg class="fluke" viewBox="0 0 60 44" focusable="false">
-            <path class="wh-body" d="M28 44C28 34 28.5 27 29 23C23 14 12 9 2 10C9 13 17 17 22 22C25 25 27.5 23 30 20C32.5 23 35 25 38 22C43 17 51 13 58 10C48 9 37 14 31 23C31.5 27 32 34 32 44Z"/>
-            <path class="wh-line" d="M30 22L30 38"/>
+          <svg class="sounding" viewBox="0 0 320 184" focusable="false">
+            <defs>
+              <linearGradient id="whale-blue" x2=".14" y2="1">
+                <stop stop-color="#7097ac"/><stop offset=".18" stop-color="#36556b"/>
+                <stop offset=".48" stop-color="#132f44"/><stop offset="1" stop-color="#051526"/>
+              </linearGradient>
+              <linearGradient id="whale-silver" x2=".66" y2="1">
+                <stop stop-color="#ecf6ef"/><stop offset=".64" stop-color="#83a9b0"/><stop offset="1" stop-color="#365565"/>
+              </linearGradient>
+              <clipPath id="whale-water"><path d="M0 0H320V149Q290 153 262 149T207 150T151 149T95 150T42 149T0 150Z"/></clipPath>
+              <radialGradient id="breath-cloud"><stop stop-color="#fff" stop-opacity=".68"/><stop offset="1" stop-color="#d3f5ff" stop-opacity="0"/></radialGradient>
+              <g id="fluke-tip">
+                <path fill="url(#whale-blue)" d="M0 7C-11 -2 -26 -8 -47 -8Q-74 -9 -97 -25Q-89 2 -64 10L-61 9L-55 14L-51 13L-46 17L-44 16Q-26 25 -13 30L-5 69H0Z"/>
+                <path fill="url(#whale-silver)" d="M-91 -20Q-65 -5 -39 -5Q-26 -4 -11 6L-19 5L-11 12L-26 8L-23 12L-44 9L-40 12Q-65 8 -73 2L-71 5Q-84 -3 -91 -20"/>
+                <path fill="#142e41" d="M-83 -12l10 9 -5 -2ZM-63 -2l9 4 -10 -1ZM-50 4l5 -2 5 4ZM-38 -1l7 4 -8 -1ZM-30 7l3 -2 3 3Z"/>
+                <path fill="none" stroke="#c6eded" stroke-width="1.5" d="M-96 -24Q-74 -9 -47 -8Q-24 -8 -4 5"/>
+              </g>
+            </defs>
+            <g class="wh-trace">
+              <ellipse cx="157" cy="151" rx="122" ry="8" fill="#062c41" opacity=".42"/>
+              <path fill="none" stroke="#dcffff" stroke-width="1.8" d="M19 151q32-4 45 0t57 0t49 0t66 0t58 0M44 157l42 1m20-3h66m8 3h60m-114 5h23"/>
+            </g>
+            <g clip-path="url(#whale-water)">
+              <g class="wh-roll">
+                <path fill="url(#whale-blue)" d="M28 155Q24 148 35 145L43 143L47 140L54 140L59 137L68 136L72 133L82 132Q84 127 91 130Q120 119 150 120Q188 121 201 126Q211 129 223 119Q218 129 225 133C251 144 273 167 282 193H22Z"/>
+                <path fill="none" stroke="#b1d6dd" stroke-width="2.3" d="M39 145Q72 135 82 133Q84 128 91 131Q144 112 201 127M209 128L220 123"/>
+                <path fill="#7494a7" opacity=".57" d="M67 140Q149 110 198 132Q151 123 114 135L135 130Z"/>
+                <path fill="url(#whale-silver)" d="M28 154Q66 152 98 148Q123 147 159 174H38Z"/>
+                <path stroke="#284354" fill="none" d="M37 155Q95 151 101 150M38 158Q87 154 105 152"/>
+                <path fill="#021e33" d="M80 133l12-2 -4 3ZM99 144q6-4 11 0l-8 2Z"/>
+                <g fill="#d7efeb"><circle cx="103" cy="144" r="1"/><circle cx="55" cy="140" r="1.6"/><circle cx="69" cy="136" r="1.3"/><circle cx="46" cy="142" r="1.2"/></g>
+              </g>
+              <g class="wh-blow">
+                <path fill="#fff" opacity=".5" d="M88 132Q76 76 46 56Q79 67 84 84L75 37Q97 79 95 104L105 87L92 132Z"/>
+                <ellipse cx="69" cy="62" rx="42" ry="55" fill="url(#breath-cloud)"/>
+                <ellipse cx="84" cy="88" rx="23" ry="52" fill="url(#breath-cloud)"/>
+              </g>
+              <g class="wh-fan">
+                <g transform="translate(182 94)">
+                  <use href="#fluke-tip"/><use href="#fluke-tip" transform="scale(-1.03 .94)"/>
+                  <path d="M-5 12L0 17L4 12L9 62H-7Z" fill="#183548"/>
+                  <path d="M0 20L4 50L-1 42Z" fill="#82a6b8"/>
+                </g>
+              </g>
+              <g class="wh-droplets" fill="#f2ffff"/>
+            </g>
           </svg>
         </div>
         <div class="boat" id="boat" aria-hidden="true">
@@ -209,26 +271,6 @@
       <div class="showers" id="showers" aria-hidden="true" hidden></div>
       <!-- /wp:sky -->
 
-      <!-- wp:crew -->
-      <a class="crew" href="https://fatboyfishn.com/" target="_blank" rel="noopener" aria-label="Fat Boy Fishing Club: shop the gear (opens in a new tab)">
-        <span class="crew-note">Ula's cap came from here</span>
-        <span class="crew-board">
-          <img class="crew-logo" src="assets/fatboy-logo.webp" width="158" height="200" alt="">
-          <span class="crew-body">
-            <span class="crew-name">Fat Boy Fishing Club</span>
-            <span class="crew-line">Veteran-owned fishing apparel<span class="crew-long">, built for big water and the dock after</span>.</span>
-            <span class="crew-cta">Shop the gear</span>
-          </span>
-        </span>
-        <svg class="crew-posts" viewBox="0 0 400 64" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-          <path class="crew-post" d="M50 0H90V50L70 59L50 50Z"/>
-          <path class="crew-post" d="M310 0H350V50L330 59L310 50Z"/>
-          <path class="crew-post-grain" d="M60 8V44M76 14V48M320 8V44M336 14V48"/>
-          <path class="crew-foam" d="M34 54Q44 48 54 54T78 54T102 54M294 54Q304 48 314 54T338 54T362 54"/>
-        </svg>
-      </a>
-      <!-- /wp:crew -->
-
       <!-- wp:game -->
       <div class="rig" id="rig">
         <svg class="line" viewBox="0 0 320 150" aria-hidden="true">
@@ -252,12 +294,22 @@
         </svg>
         <button class="bobber" id="bobber" type="button" aria-label="Cast your line">
           <svg viewBox="0 0 30 40" aria-hidden="true" focusable="false">
-            <g class="skin-classic">
-              <line x1="15" y1="0" x2="15" y2="9" stroke="#0B2226" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M3 22 A12 12 0 0 0 27 22 Z" fill="#F7EEDB" stroke="#0B2226" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M3 22 A12 12 0 0 1 27 22 Z" fill="#E8662A" stroke="#0B2226" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M8.5 15.5 A9 9 0 0 1 14 11" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
-              <rect x="2.5" y="20" width="25" height="4" rx="1" fill="#0B2226"/>
+            <defs>
+              <radialGradient id="cork" cx=".29" cy=".2" r=".8">
+                <stop stop-color="#fffef6"/><stop offset=".6" stop-color="#ffeccb"/><stop offset="1" stop-color="#7e9692"/>
+              </radialGradient>
+              <radialGradient id="signal" cx=".26" cy=".27" r=".78">
+                <stop stop-color="#ffbf52"/><stop offset=".46" stop-color="#ff5921"/><stop offset="1" stop-color="#a11c1b"/>
+              </radialGradient>
+            </defs>
+            <g class="skin-classic" stroke="#102835" stroke-width="1.15">
+              <circle cx="15" cy="1" r="1.35" fill="#ffcf7c"/>
+              <path d="M14 3h2v10h-2z" fill="#ff6230"/>
+              <path d="M14 26v6h2v-6z" fill="#fcebbf"/>
+              <ellipse cx="15" cy="19" rx="8.4" ry="10.2" fill="url(#cork)"/>
+              <path d="M6.6 19a8.4 10.2 0 0 1 16.8 0Q15 22 6.6 19Z" fill="url(#signal)"/>
+              <path d="M7 21Q15 24 23 21" fill="none"/>
+              <ellipse cx="12" cy="13.8" rx="1.6" ry="3.1" fill="#fffbe7" opacity=".87" stroke="none" transform="rotate(31 12 14)"/>
             </g>
             <g class="skin-pumpkin">
               <line x1="15" y1="0" x2="15" y2="9" stroke="#0B2226" stroke-width="2.4" stroke-linecap="round"/>
@@ -271,7 +323,8 @@
         </button>
         <span class="hint" id="hint" aria-hidden="true">Cast your line</span>
         <p class="visually-hidden" id="game-live" role="status" aria-live="polite"></p>
-        <div class="catch paper-card" id="catch">
+      </div>
+      <div class="catch paper-card" id="catch">
           <div class="catch-art" id="catch-art" aria-hidden="true"></div>
           <div class="catch-body">
             <p class="catch-kicker" id="catch-kicker"></p>
@@ -279,12 +332,28 @@
             <p class="catch-text" id="catch-text"></p>
           </div>
           <button class="catch-close" id="catch-close" type="button" aria-label="Close catch card"><span aria-hidden="true">×</span></button>
-        </div>
       </div>
-    </section>
-      <!-- /wp:game -->
+      </section>
+      <div class="fishing-console" id="fishing-console" hidden>
+        <div class="fishing-action">
+          <button class="launch" id="fishing-action" type="button"><span id="fishing-action-label">Cast your line</span><span aria-hidden="true">↗</span></button>
+          <a class="log-link" href="#basket">Field guide <span id="fishing-progress" aria-hidden="true"></span></a>
+        </div>
+        <p class="fishing-instruction" id="fishing-instruction">Wait for a bite, then reel when the ring turns gold.</p>
+        <label class="fishing-mode"><input id="fishing-relaxed" type="checkbox"> No timer for bites</label>
+      </div>
+      <noscript><p class="fishing-console">Turn on JavaScript to fish with Ula and explore the live sky.</p></noscript>
+    </div>
 
-    <section class="shore">
+    <section class="shore" aria-labelledby="dive-title">
+      <header class="shore-head">
+        <div>
+          <p class="port-label"><span aria-hidden="true">↓</span> BELOW THE WATERLINE</p>
+          <h2 class="heading" id="dive-title">Life beneath the line</h2>
+          <p>Log your finds in Ula’s field guide, then dive to see your fish on the reef.</p>
+        </div>
+        <a class="dive-link" href="#reef">Dive to the reef <span aria-hidden="true">↓</span></a>
+      </header>
       <div class="away">
         <!-- wp:reef -->
         <div class="deep" id="deep">
@@ -316,7 +385,6 @@
 </svg>
             <span class="reef-slipper" id="reef-slipper" aria-hidden="true"></span>
             <div class="deep-kelp" aria-hidden="true"><svg class="kelp" style="--x:3%;--h:250px;--d:5.0s;--o:0.0s" viewBox="0 0 60 250" focusable="false"><path class="kp-key" d="M17 250 C6.800000000000001 162.5 61 100 34.8 8 C68.80000000000001 105 22.4 165 43 250 Z"/><path class="kp-a" d="M17 250 C6.800000000000001 162.5 61 100 34.8 8 C68.80000000000001 105 22.4 165 43 250 Z"/><path class="kp-b" d="M25.5 250 C23.200000000000003 162.5 39.5 100 32.4 8 C42.2 105 28.6 165 34.5 250 Z"/></svg><svg class="kelp" style="--x:9%;--h:330px;--d:6.1s;--o:-0.9s" viewBox="0 0 60 330" focusable="false"><path class="kp-key" d="M17 330 C6.800000000000001 214.5 61 132 34.8 8 C68.80000000000001 138.6 22.4 217.8 43 330 Z"/><path class="kp-a" d="M17 330 C6.800000000000001 214.5 61 132 34.8 8 C68.80000000000001 138.6 22.4 217.8 43 330 Z"/><path class="kp-b" d="M25.5 330 C23.200000000000003 214.5 39.5 132 32.4 8 C42.2 138.6 28.6 217.8 34.5 330 Z"/></svg><svg class="kelp" style="--x:17%;--h:210px;--d:7.2s;--o:-1.8s" viewBox="0 0 60 210" focusable="false"><path class="kp-key" d="M17 210 C6.800000000000001 136.5 61 84 34.8 8 C68.80000000000001 88.2 22.4 138.6 43 210 Z"/><path class="kp-a" d="M17 210 C6.800000000000001 136.5 61 84 34.8 8 C68.80000000000001 88.2 22.4 138.6 43 210 Z"/><path class="kp-b" d="M25.5 210 C23.200000000000003 136.5 39.5 84 32.4 8 C42.2 88.2 28.6 138.6 34.5 210 Z"/></svg><svg class="kelp" style="--x:29%;--h:290px;--d:8.3s;--o:-2.7s" viewBox="0 0 60 290" focusable="false"><path class="kp-key" d="M17 290 C6.800000000000001 188.5 61 116 34.8 8 C68.80000000000001 121.8 22.4 191.4 43 290 Z"/><path class="kp-a" d="M17 290 C6.800000000000001 188.5 61 116 34.8 8 C68.80000000000001 121.8 22.4 191.4 43 290 Z"/><path class="kp-b" d="M25.5 290 C23.200000000000003 188.5 39.5 116 32.4 8 C42.2 121.8 28.6 191.4 34.5 290 Z"/></svg><svg class="kelp" style="--x:41%;--h:340px;--d:5.0s;--o:-3.6s" viewBox="0 0 60 340" focusable="false"><path class="kp-key" d="M17 340 C6.800000000000001 221 61 136 34.8 8 C68.80000000000001 142.79999999999998 22.4 224.4 43 340 Z"/><path class="kp-a" d="M17 340 C6.800000000000001 221 61 136 34.8 8 C68.80000000000001 142.79999999999998 22.4 224.4 43 340 Z"/><path class="kp-b" d="M25.5 340 C23.200000000000003 221 39.5 136 32.4 8 C42.2 142.79999999999998 28.6 224.4 34.5 340 Z"/></svg><svg class="kelp" style="--x:53%;--h:230px;--d:6.1s;--o:-4.5s" viewBox="0 0 60 230" focusable="false"><path class="kp-key" d="M17 230 C6.800000000000001 149.5 61 92 34.8 8 C68.80000000000001 96.6 22.4 151.8 43 230 Z"/><path class="kp-a" d="M17 230 C6.800000000000001 149.5 61 92 34.8 8 C68.80000000000001 96.6 22.4 151.8 43 230 Z"/><path class="kp-b" d="M25.5 230 C23.200000000000003 149.5 39.5 92 32.4 8 C42.2 96.6 28.6 151.8 34.5 230 Z"/></svg><svg class="kelp" style="--x:64%;--h:300px;--d:7.2s;--o:-5.4s" viewBox="0 0 60 300" focusable="false"><path class="kp-key" d="M17 300 C6.800000000000001 195 61 120 34.8 8 C68.80000000000001 126 22.4 198 43 300 Z"/><path class="kp-a" d="M17 300 C6.800000000000001 195 61 120 34.8 8 C68.80000000000001 126 22.4 198 43 300 Z"/><path class="kp-b" d="M25.5 300 C23.200000000000003 195 39.5 120 32.4 8 C42.2 126 28.6 198 34.5 300 Z"/></svg><svg class="kelp" style="--x:76%;--h:360px;--d:8.3s;--o:-6.3s" viewBox="0 0 60 360" focusable="false"><path class="kp-key" d="M17 360 C6.800000000000001 234 61 144 34.8 8 C68.80000000000001 151.2 22.4 237.60000000000002 43 360 Z"/><path class="kp-a" d="M17 360 C6.800000000000001 234 61 144 34.8 8 C68.80000000000001 151.2 22.4 237.60000000000002 43 360 Z"/><path class="kp-b" d="M25.5 360 C23.200000000000003 234 39.5 144 32.4 8 C42.2 151.2 28.6 237.60000000000002 34.5 360 Z"/></svg><svg class="kelp" style="--x:84%;--h:240px;--d:5.0s;--o:-7.2s" viewBox="0 0 60 240" focusable="false"><path class="kp-key" d="M17 240 C6.800000000000001 156 61 96 34.8 8 C68.80000000000001 100.8 22.4 158.4 43 240 Z"/><path class="kp-a" d="M17 240 C6.800000000000001 156 61 96 34.8 8 C68.80000000000001 100.8 22.4 158.4 43 240 Z"/><path class="kp-b" d="M25.5 240 C23.200000000000003 156 39.5 96 32.4 8 C42.2 100.8 28.6 158.4 34.5 240 Z"/></svg><svg class="kelp" style="--x:92%;--h:320px;--d:6.1s;--o:-8.1s" viewBox="0 0 60 320" focusable="false"><path class="kp-key" d="M17 320 C6.800000000000001 208 61 128 34.8 8 C68.80000000000001 134.4 22.4 211.20000000000002 43 320 Z"/><path class="kp-a" d="M17 320 C6.800000000000001 208 61 128 34.8 8 C68.80000000000001 134.4 22.4 211.20000000000002 43 320 Z"/><path class="kp-b" d="M25.5 320 C23.200000000000003 208 39.5 128 32.4 8 C42.2 134.4 28.6 211.20000000000002 34.5 320 Z"/></svg><svg class="kelp" style="--x:97%;--h:220px;--d:7.2s;--o:-9.0s" viewBox="0 0 60 220" focusable="false"><path class="kp-key" d="M17 220 C6.800000000000001 143 61 88 34.8 8 C68.80000000000001 92.39999999999999 22.4 145.20000000000002 43 220 Z"/><path class="kp-a" d="M17 220 C6.800000000000001 143 61 88 34.8 8 C68.80000000000001 92.39999999999999 22.4 145.20000000000002 43 220 Z"/><path class="kp-b" d="M25.5 220 C23.200000000000003 143 39.5 88 32.4 8 C42.2 92.39999999999999 28.6 145.20000000000002 34.5 220 Z"/></svg></div>
-            <p class="reef-note paper-card" id="reef-note" hidden>Nothing lives on the reef yet. Catch a fish and it will swim down to stay.</p>
           </div>
           <div class="deep-dim deep-dim--night"></div>
           <div class="deep-dim deep-dim--depth"></div>
@@ -325,8 +393,6 @@
             <div class="deep-grain"></div>
           </div></div>
         </div>
-        <h1>Gone fishin'.</h1>
-        <p>Ula's out on the water and the rest of the site went with her. Check back when the tide turns, or tap the bobber to see what's biting.</p>
         <p class="sr-only" id="reef-summary"></p>
         <div class="gauge" id="gauge" aria-hidden="true">
           <div class="gauge-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -337,10 +403,10 @@
         <!-- wp:basket -->
         <div class="basket" id="basket">
           <div class="basket-head">
-            <h2 id="basket-title">Ula's lauhala basket</h2>
+            <h2 id="basket-title" tabindex="-1">Ula’s field guide</h2>
             <span class="basket-count" id="basket-count"></span>
           </div>
-          <p class="basket-sub">A field guide to what is biting. Tap a catch to read about it.</p>
+          <p class="basket-sub">Open any catch to see its name, habits, and when you found it.</p>
           <div class="basket-grid" id="basket-grid"></div>
           <button class="basket-reset" id="basket-reset" type="button" hidden>Empty the basket</button>
           <dialog class="guide-dialog paper-card" id="guide-dialog" aria-labelledby="guide-name">
@@ -354,19 +420,24 @@
         </div>
         <!-- /wp:basket -->
 
-        <!-- wp:instruments -->
-        <section class="paper-card inst inst--surf" id="surf" aria-labelledby="surf-label" data-state="loading">
+        <aside class="note" aria-labelledby="note-label">
+          <p class="note__label" id="note-label">Ula's pick</p>
+          <p class="note__text" id="today-pick">Ula's checking the tide chart…</p>
+          <svg class="note__scribble" viewBox="0 0 120 10" aria-hidden="true" focusable="false"><path d="M2 6c10-6 14 4 24-1s14 4 24-1 14 4 24-1 14 4 22 0"/></svg>
+        </aside>
+
+        <section class="paper-card inst inst--today" id="today" aria-labelledby="today-label" data-state="live">
           <header class="inst__head">
-            <h2 class="inst__title heading" id="surf-label">Surf report off Honolulu</h2>
-            <span class="inst__stale" id="surf-stale" hidden></span>
+            <h2 class="inst__title heading" id="today-label">Today on the water</h2>
           </header>
-          <div class="inst__body" id="surf-body"></div>
-          <p class="inst__source">Model forecast for the water off Honolulu from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="surf-wind-source" hidden>, wind from the <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">National Weather Service</a></span><span id="surf-forecast-source" hidden>, wind from its hourly forecast</span>.</p>
+          <div class="inst__body" id="today-body"></div>
         </section>
-        <!-- /wp:instruments -->
+
+
       </div>
 
-      <div class="side">
+      <section class="side" id="conditions" aria-labelledby="conditions-title">
+        <h2 class="heading" id="conditions-title">On the water</h2>
         <!-- wp:instruments -->
         <div class="bottle">
           <button class="bottle__btn" id="bottle-open" type="button" aria-haspopup="dialog" aria-expanded="false">
@@ -402,6 +473,15 @@
           </dialog>
         </div>
 
+        <!-- wp:instruments -->
+        <section class="paper-card inst inst--surf" id="surf" aria-labelledby="surf-label" data-state="loading">
+          <header class="inst__head">
+            <h2 class="inst__title heading" id="surf-label">Surf report off Honolulu</h2>
+            <span class="inst__stale" id="surf-stale" hidden></span>
+          </header>
+          <div class="inst__body" id="surf-body"></div>
+          <p class="inst__source">Model forecast for the water off Honolulu from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span id="surf-wind-source" hidden>, wind from the <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">National Weather Service</a></span><span id="surf-forecast-source" hidden>, wind from its hourly forecast</span>.</p>
+        </section>
         <section class="paper-card inst inst--tides" id="tides" aria-labelledby="tides-label" data-state="loading">
           <header class="inst__head">
             <h2 class="inst__title heading" id="tides-label">Today's tides in Honolulu</h2>
@@ -409,19 +489,6 @@
           </header>
           <div class="inst__body" id="tides-body"></div>
           <p class="inst__source">Predictions for Honolulu Harbor from <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=1612340" target="_blank" rel="noopener">NOAA</a>.</p>
-        </section>
-
-        <aside class="note" aria-labelledby="note-label">
-          <p class="note__label" id="note-label">Ula's pick</p>
-          <p class="note__text" id="today-pick">Ula's checking the tide chart…</p>
-          <svg class="note__scribble" viewBox="0 0 120 10" aria-hidden="true" focusable="false"><path d="M2 6c10-6 14 4 24-1s14 4 24-1 14 4 24-1 14 4 22 0"/></svg>
-        </aside>
-
-        <section class="paper-card inst inst--today" id="today" aria-labelledby="today-label" data-state="live">
-          <header class="inst__head">
-            <h2 class="inst__title heading" id="today-label">Today on the water</h2>
-          </header>
-          <div class="inst__body" id="today-body"></div>
         </section>
 
         <section class="paper-card inst inst--weather" id="weather" aria-labelledby="weather-label" data-state="loading">
@@ -433,6 +500,12 @@
           <p class="inst__source">Conditions from the <a href="https://www.weather.gov/hfo/" target="_blank" rel="noopener">National Weather Service</a><span id="weather-forecast-source" hidden>; wind and temperature from the <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> hourly forecast</span>.</p>
         </section>
         <!-- /wp:instruments -->
+      </section>
+      <div class="reef-caption" id="reef">
+        <h2 class="heading">Ula’s reef</h2>
+        <p id="reef-note" hidden>Catch a fish with Ula and it’ll join the school.</p>
+        <div class="reef-roster" id="reef-roster" role="group" aria-label="Fish on the reef" hidden></div>
+        <a href="#fishing">Back to the boat <span aria-hidden="true">↑</span></a>
       </div>
     </section>
   </main>

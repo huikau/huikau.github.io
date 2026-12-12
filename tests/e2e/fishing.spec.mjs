@@ -57,12 +57,11 @@ await test("nothing is caught by merely loading the page", async () => {
 
 await test("keyboard-only playthrough: cast, bite, reel, catch card, basket, field guide dialog", async () => {
   const p = await page("/?debug=1&t=12:00");
-  const states = [];
   await p.evaluate(() => { window.__states = []; window.__huikau.bus.on("game", (d) => window.__states.push(d.state + (d.id ? ":" + d.id : ""))); });
   await toBobber(p);
   assert.equal(await p.locator("#hint").textContent(), "Cast your line");
   await cast(p, "uhu");
-  assert.match(await p.locator("#hint").textContent(), /Bite! Press now/);
+  assert.match(await p.locator("#hint").textContent(), /Bite! Get ready/);
   await p.waitForSelector('#rig[data-zone="open"]');
   await p.keyboard.press("Space");
   await p.waitForSelector("#catch.show");
@@ -80,7 +79,7 @@ await test("keyboard-only playthrough: cast, bite, reel, catch card, basket, fie
   for (const s of ["cast", "waiting", "bite", "reel", "landed:uhu"]) assert.ok(seen.includes(s), `missing game state ${s}: ${seen}`);
   assert.ok(seen.indexOf("bite") < seen.indexOf("reel") && seen.indexOf("reel") < seen.indexOf("landed:uhu"));
   // field guide: Enter opens the detail card, Escape closes it, focus returns
-  await p.waitForSelector('button.guide-slot[data-id="uhu"]:not(.arriving)');
+  await p.waitForSelector('button.guide-slot[data-id="uhu"]');
   await p.locator('button.guide-slot[data-id="uhu"]').focus();
   await p.keyboard.press("Enter");
   await p.waitForSelector("#guide-dialog[open]");
@@ -170,6 +169,7 @@ await test("?rare=1 brings the golden ulua; ?easy=1 lets any press land", async 
   await p.waitForSelector("#catch.show");
   assert.match(await p.locator("#catch-kicker").textContent(), /Rare/);
   assert.deepEqual(await stored(p, "huikau-basket"), ["golden"]);
+  assert.ok(await p.locator('button.guide-slot[data-id="golden"]').isVisible());
   await p.ctx.close();
 });
 
@@ -194,6 +194,41 @@ await test("the bobber's tap target is at least 44 px at 390 wide", async () => 
     return { w: c.width, ok: hit(-22 * .85, 0) && hit(22 * .85, 0) && hit(0, -22 * .85) && hit(0, 22 * .85) };
   });
   assert.ok(r.ok, "points 22 px (CSS px) from the centre in every direction hit the bobber");
+  await p.ctx.close();
+});
+
+await test("the phone console keeps an untimed bite open, logs the catch, and links the reef to its guide", async () => {
+  const p = await page("/?debug=1&t=12:00", { viewport: { width: 390, height: 844 } });
+  await p.locator("#fishing-relaxed").check();
+  await p.reload();
+  assert.ok(await p.locator("#fishing-relaxed").isChecked());
+  await p.locator("#fishing-action").click();
+  await fishing(p, 'm.force("uhu"); return m.skipWait()');
+  await p.waitForSelector('#rig[data-zone="open"]');
+  assert.match(await p.locator("#fishing-action-label").textContent(), /Reel it in/);
+  await p.waitForTimeout(2500);
+  assert.equal(await fishing(p, "return m.state"), "bite");
+  const before = await p.evaluate(() => scrollY);
+  await p.locator("#fishing-action").press("Enter");
+  await p.waitForSelector("#catch.show");
+  assert.equal(await p.evaluate(() => scrollY), before);
+  assert.match(await p.locator("#fishing-progress").textContent(), /^1\//);
+
+  await p.locator('nav a[href="#reef"]').click();
+  const species = p.getByRole("button", { name: "Uhu", exact: true });
+  await species.click();
+  await p.waitForSelector("#guide-dialog[open]");
+  assert.equal(await p.locator("#guide-name").textContent(), "Uhu");
+  await p.keyboard.press("Escape");
+  await p.waitForFunction(() => document.activeElement?.classList.contains("reef-species"));
+
+  const reset = p.locator("#basket-reset");
+  await reset.click();
+  await reset.click();
+  assert.ok(await p.locator("#reef-roster").isHidden());
+  assert.ok(await p.locator("#reef-note").isVisible());
+  assert.match(await p.locator("#fishing-progress").textContent(), /^0\//);
+  assert.deepEqual(p.errors, []);
   await p.ctx.close();
 });
 

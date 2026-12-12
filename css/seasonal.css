@@ -1,37 +1,6 @@
-/* seasonal.css — WP9 (seasons, secrets, Things to find).
-   Island screenprint: flat fills, an ink keyline, no glows. Things that belong in a still (string lights,
-   fireworks, the Friday lei) sit visible at rest; transient ones (stars, boat, whale, flash, ʻiwa) only
-   show when triggered. */
-
-/* ---------- string lights along the shoreline (winter, halloween) ---------- */
-/* the lights used to hang from the top of the scene; they stand on the sand now, so the clock and the logo keep their place */
-.season-winter .skybar { top: 18px; }
-.season-winter .scene { --logo-lift: 0px; }
-.season-winter .sound { top: 12px; }
-.lights { position: absolute; left: 0; right: 0; bottom: 25%; height: 100px; z-index: 1; pointer-events: none; overflow: hidden; }
-.lights svg { display: block; }
-.bulb { animation: bulb-twinkle 2.6s ease-in-out infinite; }
-.bulb:nth-of-type(3n+1) { animation-delay: .9s; }
-.bulb:nth-of-type(3n+2) { animation-delay: 1.7s; }
-@keyframes bulb-twinkle { 50% { opacity: .62; } }
-
+/* Holiday details, wildlife and discoveries. */
 /* ---------- fireworks over the ridge, with reflections on the water ---------- */
 .fireworks { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.burst {
-  position: absolute;
-  width: clamp(90px, 11vw, 160px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) scale(var(--s, 1));
-}
-.burst svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.burst-ref { position: absolute; width: clamp(48px, 6vw, 88px); transform: translate(-50%, 0) scale(var(--s, 1)); opacity: .38; }
-.burst-ref svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-@media (max-width: 720px) {
-  .burst { margin-top: 96px; }   /* clear of the clock and the Time Machine */
-  .lights { bottom: 44%; }       /* above the dock sign, which fills the shoreline on a phone */
-}
-
 /* ---------- Aloha Friday: the badge, and the lei (on Ula's frame and the canoe) ---------- */
 .friday {
   display: inline-block;
@@ -93,62 +62,137 @@
   100% { opacity: 0; transform: scaleX(.8); }
 }
 
-/* ---------- a humpback: back, spout and fluke rise from behind the far waves ---------- */
-.whale { position: absolute; bottom: 70%; width: 150px; height: 114px; margin-left: -75px; visibility: hidden; }
-.whale.spouting, .whale.fluke-up { visibility: visible; }
-.whale svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; overflow: visible; opacity: 0; }
-.whale .humpback { height: auto; }
-.whale .fluke { left: 30%; width: 40%; }
-.whale .spout { left: 38%; width: 22%; bottom: 44px; transform-origin: 50% 100%; }
-.wh-body { fill: #24566A; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
-.wh-belly { fill: #8FC3CC; stroke: none; }
-.wh-fin { fill: #24566A; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
-.wh-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: .5; }
-.sp-a, .sp-b, .sp-c { fill: var(--foam); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
-.whale.spouting .humpback { opacity: 1; animation: whale-back 5s ease-in-out; }
-.whale.spouting .spout { animation: whale-spout 3s ease-out; }
-.whale.fluke-up .fluke { opacity: 1; animation: whale-fluke 5s ease-in-out; }
-@keyframes whale-back {
-  0%   { transform: translateY(80%) rotate(-4deg); }
-  25%  { transform: translateY(18%) rotate(-2deg); }
-  65%  { transform: translateY(14%) rotate(3deg); }
-  100% { transform: translateY(90%) rotate(8deg); }
+/* A single surfacing, breath and deep dive. Clip the animal against a
+   gently uneven waterline, leaving room for the wake underneath. */
+.whale {
+  position:absolute; bottom:69%; width:clamp(162px,19vw,324px); aspect-ratio:320/184;
+  visibility:hidden; translate:-50% 0; pointer-events:none;
 }
-@keyframes whale-spout {
-  0%   { opacity: 0; transform: scale(.3, .1); }
-  22%  { opacity: 0; transform: scale(.3, .1); }
-  42%  { opacity: 1; transform: scale(1, 1); }
-  100% { opacity: 0; transform: scale(1.3, 1.1) translateY(-6px); }
+.whale.spouting { visibility:visible; }
+.whale .sounding { width:100%; height:100%; overflow:visible; }
+.scene[data-sky="night"] .sounding { filter:brightness(.69) saturate(.78); }
+.wh-roll { transform-origin:160px 155px; }
+.wh-blow { transform-origin:89px 132px; }
+.wh-fan { transform-origin:182px 151px; }
+.wh-trace { transform-origin:155px 151px; }
+.whale.spouting .wh-roll { animation:sound-back 5s ease-in-out both; }
+.whale.spouting .wh-blow { animation:exhale 2.55s 1.18s ease-out both; }
+.whale.spouting .wh-fan { animation:sound-tail 4.4s 3.75s ease-in-out both; }
+.whale.spouting .wh-trace { animation:sound-wake 8.6s ease-out both; }
+.whale.spouting .wh-droplets circle { animation:wind-mist var(--life) var(--delay) ease-out both; }
+@keyframes sound-back {
+  from { transform:translate(58px,49px) rotate(-8deg); }
+  30% { transform:translate(8px,-2px) rotate(1deg); }
+  61% { transform:translate(-28px,-5px) rotate(-6deg); }
+  to { transform:translate(-80px,79px) rotate(-19deg); }
 }
-@keyframes whale-fluke {
-  0%   { transform: translateY(100%) rotate(0); }
-  30%  { transform: translateY(4%) rotate(-5deg); }
-  62%  { transform: translateY(0) rotate(4deg); }
-  100% { transform: translateY(104%) rotate(10deg); }
+@keyframes exhale {
+  from { opacity:0; transform:translate(19px,0) scale(.13,.04); }
+  19% { opacity:.92; transform:translate(0,-2px) scale(.75,.85); }
+  58% { opacity:.54; transform:translate(-13px,-19px) scale(1.18,1); }
+  to { opacity:0; transform:translate(-40px,-43px) scale(1.5,.93); }
+}
+@keyframes sound-tail {
+  from { transform:translate(35px,65px) scale(.63,.28) rotate(-16deg); }
+  42% { transform:translate(0,1px) scale(.9,.92) rotate(-7deg); }
+  58% { transform:translate(-10px,-4px) scale(.95,1) rotate(4deg); }
+  to { transform:translate(-48px,105px) scale(.79,1.04) rotate(14deg); }
+}
+@keyframes sound-wake {
+  from { opacity:0; transform:scaleX(.25); }
+  18%,72% { opacity:.96; }
+  to { opacity:0; transform:scaleX(1.2); }
+}
+@keyframes wind-mist {
+  from { opacity:0; }
+  15% { opacity:.86; }
+  65% { transform:translate(var(--dx),var(--dy)); opacity:.62; }
+  to { transform:translate(var(--dx),calc(var(--dy) + 24px)); opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .whale.spouting .sounding * { animation:none; }
+  .wh-fan,.wh-droplets { display:none; }
 }
 
 /* ---------- shooting stars and wishes ---------- */
 .shooting { position: absolute; inset: 0 0 50% 0; z-index: 1; pointer-events: none; }
 .shoot {
   position: absolute;
-  width: 100px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
+  margin: -26px;
   padding: 0;
   border: 0;
+  border-radius: 50%;
+  color: white;
   background: none;
   cursor: pointer;
   pointer-events: auto;
-  animation: shoot 1.9s ease-in forwards;
+  animation: shoot var(--flight) linear forwards;
 }
-.shoot svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ss-tail { fill: var(--sand); opacity: .85; }
-.ss-tail2 { fill: var(--mango); }
-.ss-head { fill: #FFF9EC; }
+/* The button follows the incandescent head. Align the train to its path. */
+.shoot .meteor {
+  position: absolute;
+  width: var(--train);
+  height: 32px;
+  top: 10px;
+  right: 50%;
+  transform-origin: right center;
+  transform: rotate(var(--angle));
+}
+.meteor::before, .meteor::after, .meteor i {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+}
+.meteor::before {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #72c5ff70 32%, #c7faff 83%, white);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.meteor::after {
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  translate: 50% -50%;
+  background: white;
+  box-shadow: 0 0 4px #fff, 0 0 9px 2px #a2e6ff, 0 0 21px 5px #50acffac;
+}
+.meteor i {
+  height: 1.25px;
+  background: linear-gradient(90deg, transparent, #ffdda6);
+  border-radius: 50%;
+  transform-origin: right center;
+  box-shadow: 0 0 4px #ffba6699;
+  animation: ablate var(--flight) linear both;
+}
+.meteor i:first-child {
+  width: 97%;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, #609dff4d, #a3efffc9);
+  filter: blur(3px);
+  box-shadow: none;
+  animation: none;
+}
+@keyframes ablate {
+  0%, 22% { opacity: 0; transform: scaleX(.2); }
+  42% { opacity: 1; }
+  82%, 100% { opacity: 0; transform: translate(-38px, var(--drift)) scaleX(.8); }
+}
 @keyframes shoot {
-  0%   { opacity: 0; transform: translate(0, 0); }
-  15%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(270px, 80px); }
+  0% { opacity: 0; transform: translate(0, 0); }
+  22% { opacity: .85; }
+  50% { opacity: 1; }
+  62% { opacity: .8; }
+  67% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
 }
+.shoot.still, .shoot.still i { animation: none; }
+.shoot:focus-visible, .shoot:focus-visible i { animation-play-state: paused; }
+.shoot:focus-visible { opacity: 1 !important; outline: 2px solid white; }
 .wish {
   position: absolute;
   top: 64px;
@@ -173,18 +217,29 @@
 .wish.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- an ʻiwa gliding over ---------- */
-.iwa { position: absolute; left: 0; z-index: 1; width: clamp(70px, 7vw, 96px); visibility: hidden; pointer-events: none; overflow: visible; }
-.iwa-wing { fill: #14363E; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
-.iwa-hi { fill: none; stroke: #3E8F9A; stroke-width: 1.6; stroke-linecap: round; }
-.iwa-pouch { fill: var(--hibiscus); }
-.iwa.glide { visibility: visible; animation: glide 26s linear forwards, soar 6s ease-in-out infinite; }
+.iwa {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: clamp(84px, 10vw, 152px);
+  visibility: hidden;
+  pointer-events: none;
+  overflow: visible;
+}
+.iwa-far { color: #213852; }
+.iwa-near { color: #12233a; }
+.iwa.glide { visibility: visible; animation: glide 21s linear forwards, soar 21s ease-in-out forwards; }
 @keyframes glide {
-  from { translate: -100px 0; }
-  to   { translate: calc(100vw + 100px) 0; }
+  from { translate: -112% 0; }
+  to { translate: calc(100vw + 12%) 0; }
 }
 @keyframes soar {
-  0%, 100% { transform: rotate(-4deg) translateY(0); }
-  50%      { transform: rotate(5deg) translateY(16px); }
+  0% { transform: translateY(22%) scale(.52) rotate(-9deg); opacity: .58; }
+  21% { transform: translateY(-16%) scale(.67) rotate(2deg); }
+  46% { transform: translateY(23%) scale(1.05) rotate(6deg); opacity: 1; }
+  62% { transform: translateY(27%) scale(1.08) rotate(-5deg); opacity: 1; }
+  82% { transform: translateY(-8%) scale(.72) rotate(-7deg); }
+  100% { transform: translateY(-19%) scale(.43) rotate(3deg); opacity: .5; }
 }
 
 /* ---------- Things to find (footer) ---------- */
@@ -257,9 +312,46 @@
 /* ---------- reduced motion: still, but complete ---------- */
 @media (prefers-reduced-motion: reduce) {
   .boat.sail { transform: translateX(46vw); }
-  .iwa.glide { translate: 40vw 0; }
+  .iwa.glide { animation: none; translate: 63vw 0; }
   .greenflash.go { opacity: 1; }
-  .whale.spouting .spout { opacity: 1; }
-  .whale.spouting .humpback { transform: translateY(16%); }
   .rain span { top: 0; }
 }
+
+.harbor-lights { display:none; }
+:is(.season-winter,.season-halloween) .harbor-lights {
+  display:block;
+  color:#ffaf3d;
+  opacity:clamp(.45,1.4 - var(--lit),1);
+}
+.season-winter .harbor-lights g:nth-child(3n) { color:#ff5861; }
+.season-winter .harbor-lights g:nth-child(3n+1) { color:#4cffbe; }
+.season-halloween .harbor-lights g:nth-child(even) { color:#ce80ff; }
+.garland { z-index:1; }
+:is([data-sky=night],[data-sky=dusk]) .festoon { filter:drop-shadow(0 0 5px currentColor); }
+@media(prefers-reduced-motion:no-preference) {
+  .festoon { animation:twinkle-lamp 3s ease-in-out infinite; }
+  .harbor-lights g:nth-child(4n) { animation:twinkle-lamp 3.7s infinite alternate; }
+}
+@keyframes twinkle-lamp { 43% {opacity:.59} 64% {opacity:1} }
+
+.island-day { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.island-day span { position:absolute; translate:-50% -50%; }
+.island-day svg { display:block; width:100%; overflow:visible; }
+.memorial svg { filter:drop-shadow(0 0 9px #ff9c2ade); }
+.kamehameha span { translate:0 -81%; }
+.island-day.lei { top:-164%; bottom:0; overflow:hidden; }
+.island-day.lei svg { filter:drop-shadow(0 3px 3px #2d10202e); }
+@media (prefers-reduced-motion:no-preference) {
+  .island-day span { animation:float-lantern var(--speed) var(--start) ease-in-out infinite alternate; }
+  .island-day svg { animation:harbor-swell 3.4s var(--start) ease-in-out infinite alternate; }
+  .island-day .candle-glint { animation:candle 1.7s var(--start) ease-in-out infinite alternate; }
+  .island-day.kamehameha span { animation:sail-past calc(var(--speed)*4) var(--start) linear infinite; }
+  .island-day.lei span { animation:trade-wind var(--speed) var(--start) linear infinite; }
+  .island-day.lei svg { animation:flower-turn 5s var(--start) linear infinite; }
+}
+@keyframes float-lantern { to { transform:translate(6vw,2vh); } }
+@keyframes candle { 0%,65% { opacity:.52; } 47%,100% { opacity:1; } }
+@keyframes harbor-swell { from { transform:translateY(-2px) rotate(-2deg); } to { transform:translateY(2px) rotate(3deg); } }
+@keyframes sail-past { from { left:105%; } to { left:-18%; } }
+@keyframes trade-wind { from { transform:translate(12vw,-95vh); } to { transform:translate(-14vw,88vh); } }
+@keyframes flower-turn { from { transform:rotate(0) scaleY(.8); } 50% { transform:rotate(180deg) scaleY(.38); } to { transform:rotate(360deg) scaleY(.8); } }

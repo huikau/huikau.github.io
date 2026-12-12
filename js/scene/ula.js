@@ -1,3 +1,4 @@
+import { animateBoat } from "./boat-motion.js";
 // Ula in her center-console boat: an illustration (assets/img/ula-boat.webp) floated on the water, with the fishing line
 // drawn from the tip of the rod she is holding to the bobber. The game drives the line with ula.setLine(state) and her
 // reactions with ula.react(mood). Everything is placed in the rig's own coordinates (320 x 150), so the line's far end
@@ -75,5 +76,7 @@ export function initUla({ bus, clock } = {}) {
     for (const el of [frame, svg]) el.classList.remove("yay", "meh");
   });
 
-  return { setLine, react, el: frame, get state() { return state; } };
+  const boat = { setLine, react, el: frame, get state() { return state; } };
+  animateBoat({frame,svg,rig,bus,boat,clock}).catch(error => console.warn("Boat relief unavailable", error));
+  return boat;
 }

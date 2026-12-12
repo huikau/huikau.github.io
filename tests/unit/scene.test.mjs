@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildLandSvg, litFromAltitude, stickerFromAltitude, nearRidgeY, farRidgeY, VIEW } from "../../js/scene/land.js";
 import { LINE_STATES, STATES, BOBBER, TIP, BOAT, boatPoint, boatMarkup } from "../../js/scene/ula.js";
-import "../../js/scene/crew.js";
 
 test("land: the SVG is deterministic and has every layer", () => {
   const a = buildLandSvg(), b = buildLandSvg();
@@ -42,4 +41,43 @@ test("ula: every line runs from the rod tip in the boat illustration to the bobb
   }
   const m = boatMarkup();
   assert.ok(m.includes('class="cord"') && m.includes("ula-wash") && !/NaN|undefined/.test(m));
+});
+
+test("the loaded rod bends down, the cast lifts it, and the line tightens", async () => {
+  const { boatPose, tipAt } = await import("../../js/scene/boat-motion.js");
+  for (let t = 0; t < 12; t += .1) {
+    const idle = boatPose(t,"idle",1);
+    const cast = boatPose(t,"cast",.275);
+    const bite = boatPose(t,"bite",.6);
+    assert.ok(tipAt(cast)[1] < tipAt(idle)[1]-10);
+    assert.ok(tipAt(bite)[1] > tipAt(idle)[1]+15);
+    assert.equal(bite.slack,0);
+    for (const state of STATES) assert.ok(tipAt(boatPose(t,state,t)).every(Number.isFinite));
+  }
+});
+
+test("the float leaves the rod, arcs through the air, strikes the water and submerges", async () => {
+  const { trajectory, CAST_MS } = await import("../../js/scene/tackle.js");
+  const at = (state,age,power=0) => trajectory(state,age,1,217,-13,power);
+  const rest = at("idle",0), apex = at("cast",.63), end = at("cast",CAST_MS/1000);
+  assert.ok(rest.y<rest.water-50 && apex.y<rest.y-50);
+  assert.ok(at("cast",.63,1).y<apex.y);
+  assert.ok(Math.abs(end.y-end.water)<.01 && end.x===285);
+  assert.ok(at("waiting",.1).depth>2);
+  assert.ok(at("bite",.8).depth>16);
+  assert.equal(at("bite",1).slack,0);
+  assert.ok(at("reel",.56).y<rest.y);
+});
+
+test("the bait shadow circles continuously, flexes and closes on a bite", async () => {
+  const { quarryPose } = await import("../../js/scene/tackle.js");
+  for (const t of [0,.5,1.5,3,6]) {
+    const q = quarryPose(t);
+    assert.deepEqual(quarryPose(t,0), q);
+    assert.notEqual(q.outline, quarryPose(t+.15).outline);
+    assert.doesNotMatch(q.outline, /NaN|undefined/);
+    assert.ok(q.blur > 0 && q.opacity > 0 && q.opacity < .5);
+    assert.equal(Math.abs(quarryPose(t+.45,.45).x),0);
+    assert.ok(quarryPose(t+1,1).y > quarryPose(t+.45,.45).y);
+  }
 });

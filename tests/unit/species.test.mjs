@@ -57,3 +57,14 @@ test("fishSVG renders every species, deterministically, with no gradients or emo
   assert.match(fishSVG("mahi", { size: 48 }), /width="48" height="32"/);
   assert.throws(() => fishSVG("nope"));
 });
+
+test("living fish keep species details, locally scoped lighting and flat silhouettes", () => {
+  for (const s of species.filter(s => s.art.t === "fish")) {
+    const svg = fishSVG(s, { living: true });
+    assert.doesNotMatch(svg, /NaN|undefined/);
+    assert.match(svg, /radialGradient/);
+    if (s.art.tail?.type !== "none") assert.match(svg, /swim-tail/);
+    for (const [, id] of svg.matchAll(/url\(#(\w+)\)/g)) assert.ok(svg.includes('id="' + id + '"'));
+    assert.doesNotMatch(fishSVG(s, { living: true, silhouette: true }), /Gradient|swim-tail/);
+  }
+});

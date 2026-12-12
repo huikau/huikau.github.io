@@ -79,7 +79,7 @@ function fishLayers(a, id) {
     } else { // shark: long upper lobe, short lower lobe
       d = `M${pt([xe, yt])}Q${pt([xe + tl * .3, cy - ts * 1.1])} ${pt([nx + 2, cy - ts * 1.5])}Q${pt([xe + tl * .55, cy - ts * .3])} ${pt([xe + tl * .7, cy + ts * .1])}Q${pt([xe + tl * .95, cy + ts * .6])} ${pt([nx - 4, cy + ts * .75])}Q${pt([xe + tl * .3, cy + ts * .5])} ${pt([xe, yb])}Z`;
     }
-    under.push(F(d, a.tailFill ?? finFill));
+    under.push(F(d, a.tailFill ?? finFill, { joint: "tail", pivot: [xe, cy] }));
   }
 
   // fins (dorsal and anal ride the body edge; drawn behind the body so only the outer part shows)
@@ -135,7 +135,7 @@ function fishLayers(a, id) {
   }
   if (fins.pectoral) {
     const p = fins.pectoral, x = X(p.f), y = cy + (p.dy ?? 3), l = p.len;
-    front.push(F(`M${pt([x, y])}Q${pt([x + l * .5, y - l * .25])} ${pt([x + l, y + l * .2])}Q${pt([x + l * .45, y + l * .38])} ${pt([x - 1, y + 3])}Z`, finFill, { detail: true }));
+    front.push(F(`M${pt([x, y])}Q${pt([x + l * .5, y - l * .25])} ${pt([x + l, y + l * .2])}Q${pt([x + l * .45, y + l * .38])} ${pt([x - 1, y + 3])}Z`, finFill, { detail: true, joint: "paddle", pivot: [x, y] }));
   }
   const E = a.eye || { f: .1, dy: -3, r: 3.2 }, ex = X(E.f), ey = cy + E.dy;
   const eye = [F(ell(ex, ey, E.r, E.r), "white", { w: 1.4, detail: true }), F(ell(ex + .4, ey, E.r * .5, E.r * .5), "ink", { w: 0, detail: true })];
@@ -327,15 +327,40 @@ export function fishSVG(speciesOrId, opts = {}) {
   const body = layers.find((l) => l.body) || layers.find((l) => l.clip && l.clipD);
   let out = "";
   if (!silhouette && body) out += `<defs><clipPath id="${cid}"><path d="${body.d}"/></clipPath></defs>`;
+  // Use the actual outline for the light pass so stripes and spots wrap
+  // around the same curved flank. Each inline SVG owns its paint servers.
+  const living = opts.living && !silhouette && art.t === "fish";
+  if (living) out += `<defs>
+    <linearGradient id="${cid}depth" x2="0" y2="1">
+      <stop stop-color="#00283e" stop-opacity=".46"/>
+      <stop offset=".22" stop-color="#9fffff" stop-opacity=".17"/>
+      <stop offset=".48" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#032248" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#55faff" stop-opacity=".33"/>
+    </linearGradient>
+    <radialGradient id="${cid}shine" cx=".34" cy=".29" r=".54">
+      <stop stop-color="#fffeda" stop-opacity=".63"/>
+      <stop offset=".48" stop-color="#bcffff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient></defs>`;
   const keep = silhouette ? layers.filter((l) => !l.detail && !l.clip) : layers;
   const g = keep.map((l) => {
     const stroke = l.s ?? (l.f === "none" ? "ink" : "ink"), w = l.w ?? SW;
     const fill = l.f === "none" ? "none" : silhouette ? color : FILL_ROLE(l.f, pal);
     const st = l.f === "none" || w > 0 ? (silhouette ? color : FILL_ROLE(stroke, pal)) : "none";
     const clip = !silhouette && l.clip && body ? ` clip-path="url(#${cid})"` : "";
-    return `<path d="${l.d}" fill="${fill}" stroke="${w > 0 ? st : "none"}" stroke-width="${w}"${l.cap ? ' stroke-linecap="round"' : ""}${clip}/>`;
+    const shape = `<path d="${l.d}" fill="${fill}" stroke="${w > 0 ? st : "none"}" stroke-width="${living ? w * .55 : w}"${l.cap ? ' stroke-linecap="round"' : ""}${clip}/>`;
+    if (!living) return shape;
+    const light = name => `<path d="${l.d}" fill="url(#${cid}${name})"/>`;
+    if (l.joint) return `<g class="swim-${l.joint}" style="transform-origin:${l.pivot[0]}px ${l.pivot[1]}px">${shape}${light("depth")}</g>`;
+    if (l.silKeep === 0) return light("depth") + light("shine") + shape;
+    return shape;
   }).join("");
-  out += silhouette ? `<g opacity="${opacity}" stroke-linejoin="round">${g}</g>` : `<g stroke-linejoin="round" stroke-linecap="round">${g}</g>`;
+  if (living) {
+    const eye = art.eye || { f: .1, dy: -3, r: 3.2 };
+    const x = (art.x0 ?? 16) * (1-eye.f) + (art.x1 ?? 92) * eye.f;
+    out += `<g stroke-linejoin="round">${g}<circle cx="${x}" cy="${40+eye.dy-eye.r*.19}" r="${eye.r*.21}" fill="white"/></g>`;
+  } else out += silhouette ? `<g opacity="${opacity}" stroke-linejoin="round">${g}</g>` : `<g stroke-linejoin="round" stroke-linecap="round">${g}</g>`;
   const label = title ? ` role="img" aria-label="${title.replace(/"/g, "&quot;")}"` : ` aria-hidden="true"`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="${size}" height="${f1(size * 2 / 3)}"${label} focusable="false">${title ? `<title>${title}</title>` : ""}${out}</svg>`;
 }

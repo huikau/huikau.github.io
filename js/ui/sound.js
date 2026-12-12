@@ -230,6 +230,31 @@ export function thump(ctx, dest, t) {
   osc.stop(t + 0.5);
 }
 
+// The line hisses as the spool opens. A shorter downward sweep and
+// two small bubble tones mark contact with the sea.
+function castSound(ctx,dest,t,splash) {
+  const length=splash ? .27:.46;
+  const noise=ctx.createBuffer(1,Math.ceil(length*ctx.sampleRate),ctx.sampleRate);
+  const data=noise.getChannelData(0);
+  for (let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+  const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter();
+  src.buffer=noise;
+  filter.type="bandpass";
+  filter.Q.value=splash?1:3;
+  filter.frequency.setValueAtTime(splash?3600:620,t);
+  filter.frequency.exponentialRampToValueAtTime(splash?380:4200,t+length);
+  src.connect(filter).connect(envelope(ctx,dest,t,splash ? .01:.17,splash ? .31:.12,length*.72));
+  src.start(t);
+  if (splash) for (const [delay,hz] of [[0,310],[.09,520]]) {
+    const tone=ctx.createOscillator(), at=t+delay;
+    tone.frequency.setValueAtTime(hz,at);
+    tone.frequency.exponentialRampToValueAtTime(hz*1.84,at+.065);
+    tone.connect(envelope(ctx,dest,at,.004,.09,.09));
+    tone.start(at);
+    tone.stop(at+.16);
+  }
+}
+
 /** A very quiet UI tick (a tiny sine blip). */
 export function tick(ctx, dest, t, gain = 0.05) {
   const osc = ctx.createOscillator();
@@ -345,7 +370,9 @@ export function initSound({ bus = siteBus, clock = siteClock } = {}) {
   bus.on("depth", (d) => { if (!eng) return; eng.depth = Number(d) || 0; if (audible()) levels(); });
   bus.on("game", (g) => {
     if (!g) return;
-    if (g.state === "bite") oneShot(thump);
+    if (g.state === "cast") oneShot(castSound,false);
+    else if (g.state === "waiting") oneShot(castSound,true);
+    else if (g.state === "bite") oneShot(thump);
     else if (g.state === "landed") { lastLanded = performance.now(); oneShot(chime, g.id === "golden"); }
     else if (g.state === "gotaway") oneShot(lowNote);
   });

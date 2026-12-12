@@ -3,11 +3,13 @@
 // The state machine, the weights and the timing are plain functions (exported, tested in Node);
 // the DOM only wakes up inside initFishing().
 import { $, params } from "../core/dom.js";
+import { store } from "../core/store.js";
 import { motion } from "../core/motion.js";
 import { clock as siteClock } from "../core/clock.js";
 import { species, speciesById } from "../data/species.js";
 import { createBasket, nameParts } from "./basket.js";
 import { fishSVG } from "./fishart.js";
+import { CAST_MS, REEL_MS } from "../scene/tackle.js";
 import { sailBoat } from "../ui/eggs.js";
 
 export const STATES = ["idle", "cast", "waiting", "bite", "reel", "landed", "gotaway"];
@@ -64,11 +66,11 @@ export function pickSpecies({ rng = Math.random, phase = "day", season = "none",
 }
 
 export const CUES = {
-  idle: "Cast your line", cast: "Casting…", waiting: "Waiting for a bite…", bite: "Bite! Press now",
+  idle: "Cast your line", cast: "Casting…", waiting: "Waiting for a bite…", bite: "Bite! Get ready",
   reel: "Reeling in…", landed: "Got one!", gotaway: "Got away — cast again"
 };
 const LABELS = {
-  idle: "Cast your line", cast: "Casting", waiting: "Waiting for a bite", bite: "Bite! Reel in now",
+  idle: "Cast your line", cast: "Casting", waiting: "Waiting for a bite", bite: "Bite. Get ready to reel in",
   reel: "Reeling in", landed: "Caught one", gotaway: "Got away. Cast again"
 };
 
@@ -79,16 +81,48 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
   const card = $("catch"), art = $("catch-art"), kicker = $("catch-kicker"), nameEl = $("catch-name"), enEl = $("catch-en");
   const text = $("catch-text"), close = $("catch-close");
   const q = params();
+  const consolePanel = $("fishing-console"), action = $("fishing-action");
+  const actionLabel = $("fishing-action-label"), instruction = $("fishing-instruction");
+  const relaxed = $("fishing-relaxed");
+  const modeKey = "huikau-relaxed-fishing";
+  relaxed.checked = store.get(modeKey, false) === true;
+  const untimed = () => relaxed.checked;
   const easy = () => q.get("easy") === "1" || motion.reduced;
   const basket = createBasket({
-    list: () => pool(season).filter((s) => s.kind !== "visitor"),
-    season
+    list: () => [...pool(season).filter((s) => s.kind !== "visitor"), speciesById.golden],
+    onReset: () => bus?.emit("basket-reset")
   });
 
   let state = "idle", cueIdle = CUES.idle;
   let forced = null, pending = null, last = null;
-  let castT = 0, waitT = 0, zoneT = 0, endT = 0, reelT = 0, backT = 0, holdT = 0, hideT = 0, glideT = 0;
-  let waitAt = 0, biteAt = 0, held = false;
+  let castT = 0, waitT = 0, zoneT = 0, endT = 0, reelT = 0, backT = 0, holdT = 0;
+  let waitAt = 0, biteAt = 0, held = false, activeControl = bobber;
+
+  function renderControls() {
+    const open = rig.dataset.zone === "open";
+    const actions = {
+      idle: cueIdle === CUES.idle ? "Cast your line" : "Cast again",
+      cast: "Casting…", waiting: "Pull line back", bite: open ? "Reel it in!" : "Get ready…",
+      reel: "Reeling in…", landed: "Cast again", gotaway: "Cast again"
+    };
+    actionLabel.textContent = actions[state];
+    action.setAttribute("aria-disabled", String(state === "cast" || state === "reel" || (state === "bite" && !open)));
+    consolePanel.dataset.state = state;
+    consolePanel.classList.toggle("reel-now", state === "bite" && open);
+    const ready = untimed() ? "Wait for a bite, then reel whenever you’re ready." :
+      motion.reduced ? "Cast once, then reel when the ring turns gold." : "Tap or pull back the float to cast. Reel on gold.";
+    const tips = {
+      idle: cueIdle === CUES.idle || cueIdle === "Cast again" ? ready : "Too soon. Try another cast and wait for a bite.",
+      cast: "Ula’s putting the line in the water.",
+      waiting: "Line’s in. Watch the bobber for a bite.",
+      bite: open ? "You’ve got a bite. Reel it in!" : "A bite! Get ready for the gold ring.",
+      reel: "Ula’s bringing it aboard.",
+      landed: "Open the field guide to see your discoveries.",
+      gotaway: "That one slipped away. Try another cast."
+    };
+    instruction.textContent = tips[state];
+    rig.classList.toggle("relaxed", untimed());
+  }
 
   const say = (msg) => { if (live) live.textContent = msg; };
   const clearTimers = () => { [castT, waitT, zoneT, endT, reelT, backT, holdT].forEach(clearTimeout); };
@@ -101,17 +135,17 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     const cue = next === "idle" ? cueIdle : CUES[next];
     hint.textContent = cue;
     bobber.setAttribute("aria-label", next === "idle" && cueIdle !== CUES.idle ? "Cast again" : LABELS[next]);
+    renderControls();
     if (next !== "landed") say(cue);
-    bus?.emit("game", { state: next, id });
+    bus?.emit("game", { state: next, id, hooked: next === "reel" ? pending.id : undefined });
   }
 
   function hideCard() {
-    clearTimeout(hideT);
     card.classList.remove("show");
   }
   function showCard(sp, { kick, line, tone }) {
     const n = nameParts(sp);
-    art.innerHTML = fishSVG(sp, { size: 120 });
+    art.innerHTML = fishSVG(sp, { size: 120, living: true });
     kicker.textContent = kick;
     nameEl.textContent = n.main;
     if (n.mainHaw) nameEl.setAttribute("lang", "haw"); else nameEl.removeAttribute("lang");
@@ -121,8 +155,7 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     card.classList.toggle("rare", tone === "rare");
     card.classList.toggle("visit", tone === "visit");
     card.classList.add("show");
-    clearTimeout(hideT);
-    hideT = setTimeout(hideCard, tone === "rare" ? 7500 : 5600);
+
   }
 
   // ---------- the transitions ----------
@@ -131,7 +164,7 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     hideCard();
     pending = null;
     go("cast");
-    castT = setTimeout(startWaiting, motion.reduced ? 0 : 550);
+    castT = setTimeout(startWaiting, motion.reduced ? 0 : CAST_MS);
   }
   function startWaiting() {
     go("waiting");
@@ -148,9 +181,30 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     biteAt = performance.now();
     go("bite");
     if (!motion.reduced) navigator.vibrate?.(30); // the soft thump, for phones that can
-    const open = easy() ? GUARD : ZONE_START;
-    zoneT = setTimeout(() => { if (state === "bite") rig.dataset.zone = "open"; }, open);
-    endT = setTimeout(endOfRing, RING_END);
+    syncBiteWindow();
+  }
+  function syncBiteWindow() {
+    clearTimeout(zoneT);
+    clearTimeout(endT);
+    const elapsed = performance.now() - biteAt;
+    const opensAt = easy() || untimed() ? GUARD : ZONE_START;
+    if (!untimed() && elapsed > RING_END) { endOfRing(); return; }
+    const open = () => {
+      rig.dataset.zone = "open";
+      hint.textContent = "Reel in now!";
+      bobber.setAttribute("aria-label", "Reel in now");
+      renderControls();
+      say("Reel in now.");
+    };
+    if (elapsed >= opensAt) open();
+    else {
+      delete rig.dataset.zone;
+      hint.textContent = CUES.bite;
+      bobber.setAttribute("aria-label", "Bite. Get ready to reel in");
+      renderControls();
+      zoneT = setTimeout(open, opensAt - elapsed);
+    }
+    if (!untimed()) endT = setTimeout(endOfRing, RING_END - elapsed);
   }
   function endOfRing() {
     if (state !== "bite") return;
@@ -167,7 +221,8 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
       return;
     }
     if (state === "bite") {
-      const verdict = judgeReel(performance.now() - biteAt, { easy: easy() });
+      const elapsed = performance.now() - biteAt;
+      const verdict = untimed() && elapsed >= GUARD ? "hit" : judgeReel(elapsed, { easy: easy() || untimed() });
       if (verdict !== "hit") return; // too soon (or the very first instant): nothing happens, the ring keeps shrinking
       clearTimeout(zoneT); clearTimeout(endT);
       reelIn();
@@ -176,7 +231,7 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
   function reelIn() {
     clearTimers();
     go("reel");
-    reelT = setTimeout(land, motion.reduced ? 150 : 650);
+    reelT = setTimeout(land, motion.reduced ? 150 : REEL_MS);
   }
   function lose() {
     clearTimers();
@@ -191,7 +246,6 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     pending = null;
     last = sp.id;
     const isNew = !basket.has(sp.id);
-    const from = bobber.getBoundingClientRect();
     basket.add(sp.id);
     cueIdle = "Cast again";
     go("landed", sp.id);
@@ -200,10 +254,7 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     const n = nameParts(sp);
     say(`Caught: ${n.main}${n.sub ? `, ${n.sub}` : ""}. ${line}${isNew ? " New for the field guide." : ""}`);
     ulaApi?.react(sp.mood);
-    // the basket is redrawn when the art arrives, so a new catch pops in on screen
-    clearTimeout(glideT);
-    if (isNew) glideT = setTimeout(() => basket.glide(sp, from), motion.reduced ? 0 : 450);
-    else basket.render();
+    basket.render(isNew ? sp.id : null);
     bus?.emit("catch", { ...sp, isNew });
     backT = setTimeout(() => go("idle"), motion.reduced ? 600 : 1000);
   }
@@ -224,22 +275,64 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
     holdT = setTimeout(() => { if (held && state === "bite") { clearTimeout(zoneT); clearTimeout(endT); reelIn(); } }, HOLD_MS);
   };
   const endHold = () => { held = false; clearTimeout(holdT); };
-  bobber.addEventListener("pointerdown", (e) => { if (e.button === 0) startHold(); });
-  ["pointerup", "pointercancel", "pointerleave", "blur"].forEach((t) => bobber.addEventListener(t, endHold));
-  bobber.addEventListener("keydown", (e) => {
-    if (e.key !== " " && e.key !== "Enter") return;
-    e.preventDefault();
-    if (e.repeat) return;
-    startHold();
-    press();
+  for (const control of [bobber, action]) {
+    control.addEventListener("pointerdown", (e) => { if (e.button === 0) startHold(); });
+    for (const type of ["pointerup", "pointercancel", "pointerleave", "blur"]) control.addEventListener(type, endHold);
+    control.addEventListener("keydown", (e) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      if (e.repeat) return;
+      activeControl = control;
+      startHold();
+      press();
+    });
+    control.addEventListener("keyup", (e) => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); endHold(); }
+    });
+    control.addEventListener("click", () => {
+      activeControl = control;
+      endHold();
+      press();
+    });
+  }
+  // Capture the pointer so a pull-and-release still produces the same click
+  // as a tap, even when the finger has travelled beyond the float.
+  let pull;
+  bobber.addEventListener("pointerdown", e => {
+    if (motion.reduced || !e.isPrimary || e.button!==0 || state!=="idle") return;
+    bobber.setPointerCapture(e.pointerId);
+    pull = {id:e.pointerId, x:e.clientX, span:bobber.getBoundingClientRect().width*2};
   });
-  bobber.addEventListener("keyup", (e) => {
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); endHold(); }
+  bobber.addEventListener("pointermove", e => {
+    if (pull?.id!==e.pointerId) return;
+    const amount = Math.max(0,Math.min(1,(pull.x-e.clientX)/pull.span));
+    bus.emit("windup", amount);
+    hint.textContent = amount>.12 ? "Release to cast" : cueIdle;
   });
-  bobber.addEventListener("click", () => { endHold(); press(); }); // pointer taps, and assistive tech
-  close.addEventListener("click", () => { hideCard(); bobber.focus({ preventScroll: true }); });
-  card.addEventListener("focusin", () => clearTimeout(hideT));
-  rig.addEventListener("keydown", (e) => { if (e.key === "Escape" && card.classList.contains("show")) hideCard(); });
+  bobber.addEventListener("pointerup", e => {
+    if (pull?.id===e.pointerId) bus.emit("release-cast");
+  });
+  bobber.addEventListener("lostpointercapture", e => {
+    if (pull?.id!==e.pointerId) return;
+    pull = null;
+    if (state==="idle") hint.textContent=cueIdle;
+    bus.emit("windup",0);
+  });
+  hint.addEventListener("click", () => bobber.click());
+  function dismissCatch() {
+    hideCard();
+    activeControl.focus({ preventScroll: true });
+  }
+  close.addEventListener("click", dismissCatch);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !card.classList.contains("show")) return;
+    if (card.contains(e.target) || e.target === bobber || e.target === action) dismissCatch();
+  });
+  relaxed.addEventListener("change", () => {
+    store.set(modeKey, untimed());
+    if (state === "bite") syncBiteWindow();
+    else renderControls();
+  });
 
   // Three quick taps on Ula also sends the boat out (for phones, which can't type "aloha" easily)
   let taps = [];
@@ -251,6 +344,8 @@ export function initFishing({ season = "none", bus, ula: ulaApi = null, clock = 
 
   bobber.setAttribute("aria-label", LABELS.idle);
   hint.textContent = CUES.idle;
+  renderControls();
+  consolePanel.hidden = false;
 
   return {
     basket,

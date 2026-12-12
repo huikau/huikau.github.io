@@ -1,0 +1,44 @@
+/* Project the celestial arc onto the bay. The tide and star clocks still run in HST. */
+.landing .scene {
+  --day-x: calc(41% + .12 * var(--sun-x, 50%));
+  --day-y: calc(7% + .57 * var(--sun-y, 36%));
+  --night-x: calc(40% + .34 * var(--moon-x, 50%));
+  --night-y: calc(9% + .62 * var(--moon-y, 32%));
+  --light-x: var(--day-x);
+  background:
+    radial-gradient(ellipse 45% 50% at var(--day-x) var(--day-y), var(--sun-glow-soft, transparent), transparent 90%),
+    radial-gradient(ellipse 28% 40% at var(--night-x) var(--night-y), rgba(179,220,255,var(--moon-glow-a,0)), transparent),
+    linear-gradient(var(--zenith,var(--sky-top)), var(--azure,var(--sky-mid)) 36%, var(--mist,var(--sky-horizon)) 62%);
+}
+.landing .scene[data-sky="night"] { --light-x: var(--night-x); }
+.landing .sun {
+  left: var(--day-x) !important;
+  top: var(--day-y) !important;
+  width: clamp(86px,11vw,178px);
+  filter: drop-shadow(0 0 10px #fff9bd) drop-shadow(0 0 36px var(--sun-disc));
+}
+.landing .sun-disc { fill: #fffde3; stroke: #fff2a7; stroke-width: .5; }
+.landing .sun-ring { fill: #ffed98; opacity: .16; }
+.landing .sun-halo { opacity: .09; }
+.landing .moon {
+  left: var(--night-x) !important;
+  top: var(--night-y) !important;
+  width: clamp(40px,5vw,80px);
+  filter: drop-shadow(0 0 19px #d3e7ff88);
+}
+.landing .moon-dark { opacity: .28; }
+.landing .moon-key { stroke: #dbebff44; stroke-width: .5; }
+.landing .stars { bottom: 38%; }
+.landing .greenflash { left: var(--day-x); top: 0; }
+.landing .trade-winds {
+  position: absolute;
+  inset: 0 auto auto -3%;
+  width: 106%;
+  height: 62%;
+  pointer-events: none;
+}
+.landing .trade-winds ~ .clouds { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing .trade-winds { animation: leeward 55s ease-in-out infinite alternate; }
+}
+@keyframes leeward { from { translate: -2% 0; } to { translate: 2% 0; } }
