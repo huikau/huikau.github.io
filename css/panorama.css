@@ -2,16 +2,18 @@
 .landing .land.panorama {
   bottom: 38%;
   left: auto;
-  width: 68%;
-  height: min(18.4vw, 35%);
+  width: 74%;
+  height: min(20vw, 38%);
   z-index: 1;
   --day: calc(var(--lit) * 100%);
   --mist: var(--sky-horizon, #ffc48d);
   --pali: color-mix(in srgb, #4d8e96 var(--day), #101b3a);
-  --ridge: color-mix(in srgb, #267b67 var(--day), #0b1a30);
-  --grass: color-mix(in srgb, #88b344 var(--day), #172643);
-  --ochre: color-mix(in srgb, #ffd178 var(--day), #242d4a);
-  --forest: color-mix(in srgb, #07564b var(--day), #081528);
+  --ridge: color-mix(in srgb, #27835c var(--day), #0b1a30);
+  --grass: color-mix(in srgb, #a4cf52 var(--day), #172643);
+  --ochre: color-mix(in srgb, #ffdf85 var(--day), #242d4a);
+  --forest: color-mix(in srgb, #064839 var(--day), #081528);
+  --fern: color-mix(in srgb, #408c43 var(--day), #0b2330);
+  --leaf: color-mix(in srgb, #12633b var(--day), #09172d);
   --palm: color-mix(in srgb, #082f35 var(--day), #040f20);
   --hotel: color-mix(in srgb, #ffefcc var(--day), #122540);
   --sand: color-mix(in srgb, #ffdf9a var(--day), #274462);
@@ -30,3 +32,8 @@
 @media (max-width: 600px) {
   .landing .land.panorama { width: 115%; height: 36vw; right: -4%; }
 }
+.panorama .ridge-mist { opacity:calc(.04 + .22 * var(--lit)); filter:blur(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .panorama .ridge-mist { animation: valley-breeze 33s ease-in-out infinite alternate; }
+}
+@keyframes valley-breeze { from { translate:-3% 0; } to { translate:4% -1%; } }
