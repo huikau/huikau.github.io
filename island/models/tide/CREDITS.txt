@@ -1,0 +1,46 @@
+Ula’s Island Time
+Ula is adapted from Carol Tennis Player Girl by agra_aoe (AoG.01)
+https://sketchfab.com/3d-models/carol-tennis-player-girl-animated-3d-character-7e3c54909e834196aaed1661e2581413
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+We removed the visor and replaced the tennis outfit with a fitted hibiscus
+shirt, denim cutoffs, crossbody bag, accessories and bare feet. We changed
+skin tone and materials, recolored the braid ties, adjusted the face and
+added a new skeleton, expressions, motion and a seated pose. The game
+uses the project's own rig derived from CC0 MakeHuman data.
+
+For swimming we combined the adapted head and hair with the project's
+CC0 MakeHuman-based body, lagoon swimwear, fins and a snorkel mask.
+
+For snorkeling we fitted Ula with a long-sleeved hibiscus shirt, navy
+board shorts and a red hibiscus in her hair. We refined ankle weighting
+on both the island and reef outfits. The game adds the mask and fins.
+
+Ula eye and brow fitting study
+The fitted model uses the eyes, brows, nose and lips from island Ula.
+The geometry, UVs, pigmentation and expressions have been adapted to fit the
+Restored Ula model and her Mixamo skeleton. The new skin transition and
+facial connection were made for this study. Original artist and CC BY 4.0
+license links are provided above.
+
+Bronze motion study
+Ula's adapted skin maps have been recolored and the painted lighting removed.
+
+Island wardrobe study
+Original 3D tailoring for the Ula and Koa Mixamo rigs. Ula's hibiscus
+fabric is the project's own Hand printed hibiscus from the island game.
+Her denim panels, seams, cuffs, rivets and leather label were made for
+this outfit. Both skin colors include the artist's selected depth settings.
+
+The white Fat Boy Fishing Club logo on Koa's tank comes from the club's
+original fb-logo-white.png in the game art library. The club retains its
+rights to the logo. Used with permission for Ula's Island Time.
+https://fatboyfishn.com/
+
+Tide motion study
+Revised contact and shoulder animation, hands, hair, hibiscus, clothing,
+footwear, necklace and wrist bands. The wardrobe and swim versions keep
+the same character rigs and fitted facial features from the Island study.
+Ula's mint rash guard, board shorts and repeating botanical print were
+created for this study using the supplied swimwear photo as inspiration.

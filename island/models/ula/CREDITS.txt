@@ -1,0 +1,18 @@
+Ula’s Island Time
+Ula is adapted from Carol Tennis Player Girl by agra_aoe (AoG.01)
+https://sketchfab.com/3d-models/carol-tennis-player-girl-animated-3d-character-7e3c54909e834196aaed1661e2581413
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+We removed the visor and replaced the tennis outfit with a fitted hibiscus
+shirt, denim cutoffs, crossbody bag, accessories and bare feet. We changed
+skin tone and materials, recolored the braid ties, adjusted the face and
+added a new skeleton, expressions, motion and a seated pose. The game
+uses the project's own rig derived from CC0 MakeHuman data.
+
+For swimming we combined the adapted head and hair with the project's
+CC0 MakeHuman-based body, lagoon swimwear, fins and a snorkel mask.
+
+For snorkeling we fitted Ula with a long-sleeved hibiscus shirt, navy
+board shorts and a red hibiscus in her hair. We refined ankle weighting
+on both the island and reef outfits. The game adds the mask and fins.

@@ -1,0 +1,27 @@
+Ula’s Island Time · Haleʻiwa
+
+Lani and the customer in the woven hat
+Adapted from Carol Tennis Player Girl by agra_aoe (AoG.01)
+https://sketchfab.com/3d-models/carol-tennis-player-girl-animated-3d-character-7e3c54909e834196aaed1661e2581413
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Derived from the fitted character study with a project rig based on CC0
+MakeHuman data. Changes include proportions and faces, hair, apron, glasses,
+woven hat, clothing, skin and textile colors, expressions, cup and movement.
+
+Makoa and the customer in sunglasses
+Male HM08 mesh, targets, expression units and game rig by the MakeHuman
+Team, from the MakeHuman Community MPFB repository. CC0 1.0 Universal.
+https://github.com/makehumancommunity/mpfb2/blob/0bf1118c5918b60c6f86c7ad7f05fa3cf1012613/LICENSE.md#c-the-license-for-the-bundled-assets
+https://creativecommons.org/publicdomain/zero/1.0/
+
+New builds with custom proportions, brows, eyes, hair, cap, frames,
+printed shirts, shorts, skin shading, expressions and animation.
+
+Food Truck Grove
+The two walking residents and the seated diner in a hat also adapt Carol
+Tennis Player Girl by agra_aoe (AoG.01) under CC BY 4.0, linked above.
+Changes include faces, body proportions, outfits, palettes, accessories,
+poses and animation. Kai and the diner in green use the MakeHuman Team’s
+CC0 HM08 data with custom faces, clothing, props, poses and animation.

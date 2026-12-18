@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ula’s Island Time</title>
+<link rel="icon" href="data:,🌺">
+<style>
+body {--map-size:clamp(76px,7.5vw,118px);margin:0;overflow:hidden;background:#bee8ea;color:ivory;font:15px system-ui}
+#game {display:block;touch-action:none;cursor:grab}
+#game[data-looking] {cursor:grabbing}
+#hud {position:absolute;inset:0;pointer-events:none}
+#hud button {pointer-events:auto}
+#guide {position:absolute;top:3vh;left:2vw;display:flex;align-items:center;gap:14px;text-shadow:0 1px 5px #142d2e,0 0 14px #143638}
+#map {width:var(--map-size);border-radius:50%;border:3px solid #fff3ce;box-shadow:0 2px 10px #182d2f80}
+#guide[data-pier] > div {
+  padding:7px 13px 8px 17px;margin-left:-16px;background:linear-gradient(100deg,#103837d4,#1038379e);
+  border-radius:0 16px 16px 0
+}
+#guide[data-pier] #map {z-index:1}
+#place {font:italic bold clamp(17px,1.36vw,24px) Georgia,serif}
+#route {font-weight:600;font-size:13px;margin-top:4px}
+#conditions {margin-top:5px;font:600 12px/1.35 system-ui;color:#fff1c9;font-variant-numeric:tabular-nums}
+#hint {position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:30px;background:#113832db;border:1px solid #fff3ce91;white-space:nowrap}
+#snapshot {position:absolute;right:3vw;bottom:5vh;margin:0;background:#fff1d4;color:#21443a;
+  padding:9px 9px 12px;box-shadow:0 7px 22px #20150963;transform:rotate(2deg);border-radius:3px;
+  font:italic bold 15px Georgia,serif;text-align:center}
+#snapshot img {width:clamp(160px,21vw,320px);margin-bottom:4px}
+#hud:has(#ula-pages:not([hidden])) :is(#hint,#snapshot,.open-island-chart) {display:none}
+#hud[data-gallery] :is(#guide,#hint) {display:none}
+kbd {border:1px solid;border-radius:5px;padding:1px 5px}
+
+body:not([data-ready]) #hud {visibility:hidden}
+#loading {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:15px;gap:clamp(14px,2.6vh,29px);text-align:center;background:#124747;color:#fff5da;font:italic clamp(19px,2.7vw,24px) Georgia,serif}
+#loading svg {height:min(45vh,calc(var(--map-size) * 1.24 + 6px));flex:none;aspect-ratio:1;animation:bloom 7s linear infinite}
+@keyframes bloom {to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#loading svg {animation:none}}
+body[data-ready] #loading {display:none}
+@media(max-width:620px){#guide>div{display:none}}
+</style>
+  <script type="module" crossorigin src="./assets/index-BMxmZ2VT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C5icyhnN.css">
+</head>
+<body>
+<canvas id="game" aria-label="Ula’s Island Time"></canvas>
+<div id="hud">
+<div id="guide"><canvas id="map" width="240" height="240"></canvas><div><div id="place"></div><div id="route"></div><div id="conditions" hidden></div></div></div>
+<div id="hint" hidden><kbd>E</kbd> &nbsp; <span>Pick up shell</span></div>
+</div>
+<div id="loading" role="status">
+<svg viewBox="-104 -104 208 208" aria-hidden="true">
+  <defs>
+    <radialGradient id="coral" cx="50%" cy="100%" r="105%">
+      <stop stop-color="#810f3a"/><stop offset=".31" stop-color="#d72642"/>
+      <stop offset=".68" stop-color="#fc5547"/><stop offset="1" stop-color="#ff9872"/>
+    </radialGradient>
+    <g id="petal">
+      <path fill="url(#coral)" d="M0 3C-14-18-56-29-49-60Q-48-69-41-69Q-41-84-29-82Q-25-96-13-91Q-6-103 8-96Q22-101 25-90Q39-91 40-80Q54-77 49-58C46-34 14-28 0 3"/>
+      <path fill="#ffab7c" opacity=".54" d="M-3-8Q-22-53-36-61Q-22-55-14-40L-22-66Q-15-57-11-37ZM3-11Q6-57 20-73Q11-55 9-40Q18-54 34-58Q16-50 3-11ZM0-23L-6-76Q1-60 0-23"/>
+      <path fill="#9d1436" opacity=".55" d="M0 3Q-17-26-31-34L-15-26L-18-39L-7-23L-5-36L0-18L7-38L6-23L22-39Q16-20 0 3"/>
+    </g>
+    <g id="pollen" fill="#ffd26c"><circle r="3.6"/><circle cx="6" cy="-3" r="2.8"/><circle cx="-4" cy="-6" r="2.4"/></g>
+  </defs>
+  <g id="hibiscus">
+  <use href="#petal" transform="rotate(-21)"/>
+  <use href="#petal" transform="rotate(51) scale(.98 1.01)"/>
+  <use href="#petal" transform="rotate(123)"/>
+  <use href="#petal" transform="rotate(195) scale(1.03 .97)"/>
+  <use href="#petal" transform="rotate(267)"/>
+  <path fill="none" stroke="#ffb454" stroke-width="5" stroke-linecap="round" d="M0 2Q13-28 53-37"/>
+  <use href="#pollen" x="23" y="-19"/><use href="#pollen" x="33" y="-25"/>
+  <use href="#pollen" x="42" y="-31"/><use href="#pollen" x="47" y="-38"/>
+  <g fill="#fff0b4"><circle cx="54" cy="-44" r="4"/><circle cx="60" cy="-36" r="4.4"/><circle cx="55" cy="-28" r="3.4"/></g>
+  </g>
+</svg>
+<span>Arriving on Kīpuka…</span>
+</div>
+<section id="welcome" aria-labelledby="title" hidden>
+  <header>
+    <h1 id="title"><svg viewBox="-104 -104 208 208" aria-hidden="true"><use href="#hibiscus"/></svg>Ula’s Island Time</h1>
+    <p role="status">Choose your player</p>
+  </header>
+  <div class="players" role="group" aria-label="Choose your player">
+    <button value="ula" aria-label="Play as Ula with Tiko">
+      <span class="portrait" aria-hidden="true"><span class="tiko"></span></span>
+      <span class="name">Ula</span>
+    </button>
+    <button value="koa" aria-label="Play as Koa">
+      <span class="portrait" aria-hidden="true"></span>
+      <span class="name">Koa</span>
+    </button>
+  </div>
+</section>
+</body></html>
